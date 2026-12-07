@@ -1,0 +1,30 @@
+import QuantumEntanglementCatalysis
+
+open QuantumEntanglementCatalysis
+
+#print axioms tail_convexity_jensen_split
+#print axioms universal_k_ck_amplification_ceiling
+#print axioms sharp_k2_d4_all_t_majorization
+#print axioms sharp_all_k_family_identities
+#print axioms max_entangled_useless_and_unbounded_amplification
+#print axioms qutrit_qubit_core_factorization
+#print axioms qutrit_qubit_envelope_discriminant_and_beats_P0
+#print axioms qutrit_qubit_sqrt_peak_8_over_7
+#print axioms d3_renyi_half_strictly_below_one
+#print axioms d4_qubit_polytope_denominators_pos
+#print axioms witness_2copy_yes_qubit_cat_no_certificate
+#print axioms fixed_qubit_catalyst_family_ordering
+#print axioms fixed_qubit_catalyst_family_all_7_majorization
+#print axioms fixed_qubit_catalyst_nmin_bernoulli_divergence
+#print axioms correlated_catalysis_c1_floor
+#print axioms classical_zero_marginal_4block_doubling
+#print axioms correlated_catalysis_exact_saturation_4x2
+#print axioms uniform_catalyst_nogo_k_independent
+#print axioms multicopy_n2_rank_r_ceiling_identity
+#print axioms multicopy_2copy_beats_single_copy_strict
+#print axioms multicopy_3copy_nonmonotonicity_below_P0
+#print axioms qubit_catalysis_beats_2copy_all_P0
+#print axioms multicopy_n2_ceiling_le_one
+#print axioms jonathan_plenio_exact_qubit_window
+#print axioms correlated_catalysis_tail_obstruction
+#print axioms d3_vs_d4_dimensional_phase_transition

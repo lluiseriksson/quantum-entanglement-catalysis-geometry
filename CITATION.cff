@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+type: software
+title: "Exact Quantum Entanglement Catalysis and Probabilistic LOCC Geometry: Universal k*c_k Amplification Floors, Qutrit-Qubit Envelopes, All-alpha Renyi Ceilings, Bidirectional Multi-Copy Separations, and Correlated-Catalysis Correlation Gaps"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+date-released: 2026-12-07
+version: "1.0.0"
+repository-code: "https://github.com/lluiseriksson/quantum-entanglement-catalysis-geometry"
+license: "MIT"

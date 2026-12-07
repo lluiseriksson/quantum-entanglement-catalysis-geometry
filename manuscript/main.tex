@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!65!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\code}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
+
+\title{\bfseries Exact Quantum Entanglement Catalysis and Probabilistic LOCC Geometry:\\
+Universal $k c_k$ Amplification Floors, Qutrit--Qubit Envelopes,\\
+All-$\alpha$ R\'enyi Ceilings, Bidirectional Multi-Copy Separations,\\
+and Correlated-Catalysis Correlation Gaps}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Entanglement catalysis enables local operations and classical communication (LOCC) transformations between bipartite pure states that are forbidden deterministically or severely suppressed probabilistically without an auxiliary catalyst, yet exact non-asymptotic bounds linking catalyst spectrum, catalyst dimension $k$, system dimension $d$, multi-copy activation count $n$, and residual system--catalyst correlations remain fragmented across asymptotic or special-case analyses. We establish five unified, non-asymptotic structural theorems governing exact deterministic catalysis, probabilistic catalytic amplification, multi-copy activation, and correlated catalysis across all dimensions $d \ge 2$, catalyst dimensions $k \ge 1$, and copy counts $n \ge 1$. First, via discrete tail convexity and Jensen's inequality, we prove the universal all-$d$, all-$k$ catalytic amplification ceiling $P_{\max}(p \otimes c \to q \otimes c) \le P_{\max}(p \to q)/(k c_k)$ and deterministic floor $P_{\max}(p \to q) \ge k c_k$ (immediately recovering uselessness of maximally entangled catalysts $c_k = 1/k$), and prove exact all-$k$, all-$t \in (0, 1/k]$ sharpness via an explicit $(k + 2)$-dimensional deterministic family achieving $P_{\max}(p^{(k)}(t) \to q^{(k)}(t)) = k t = k c_k^{(k)}(t)$ identically---yielding at $k = 2, d = 4$ unbounded deterministic amplification $P_c/P_0 = \frac{1}{2t} \to \infty$ from a qubit catalyst of vanishing entanglement entropy $h_2(t) \to 0$ (Theorem~\ref{thm:kck} and Corollary~\ref{cor:vanishing-ent}). Second, for qutrit ($d = 3$) probabilistic LOCC assisted by a qubit catalyst ($k = 2$), we prove the exact global envelope $P_{\max}(p \otimes c_2 \to q \otimes c_2) \le \frac{1}{4}\bigl(P_0 + \sqrt{16 P_0 - 7 P_0^2}\bigr)$ for all $p, q \in \Delta_3^{\downarrow}$ and $c_2 \in \Delta_2^{\downarrow}$, attained identically for every $P_0 \in (0, 1]$ with unique square-root peak $\max P_c/\sqrt{P_0} = \sqrt{8/7}$ at $P_0^* = \frac{2}{7}, c_2^* = (\frac{3}{4}, \frac{1}{4})$, alongside a catalyst-dimension-free all-$\alpha$ R\'enyi probabilistic ceiling $\max\bigl(P_{\max}(p \otimes c \to q \otimes c),\, P_{\max}(p^{\otimes n} \to q^{\otimes n})^{1/n}\bigr) \le \min\bigl(1,\, \inf_{\alpha \in (-\infty, 1]} (\sum p_i^\alpha / \sum q_i^\alpha)^{1/\alpha}\bigr)$ certifying a sharp dimensional phase transition between $d = 3$ and $d = 4$ (Theorem~\ref{thm:qutrit-renyi}). Third, we derive the complete closed-form $d = 4$ qubit-catalysis polytope (five piecewise-linear constraints in $x = t/(1-t)$ with at most $9$ rational candidate endpoints) and prove complete bidirectional separation between $2$-copy conversion and qubit catalysis: an exact rational pair with $n_{\min} = 2$ and $k_{\min} = 3$, and an explicit $1$-parameter family $p(\eta) \to q(\eta)$ catalyzed for every $\eta \in (0, \frac{2}{25}]$ by the single fixed qubit catalyst $c^* = (\frac{5}{8}, \frac{3}{8})$ yet obeying $n_{\min}(\eta) > \frac{10(1 - 5\eta)}{43\eta} \to \infty$ (Theorem~\ref{thm:d4-sep}). Fourth, for correlated catalysis when $p_1 > q_1$ (uncorrelated catalysis impossible for all $k$), we prove the exact residual correlation floor $\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 \ge 2(p_1 - q_1) c_1 \ge \frac{2(p_1 - q_1)}{k}$ (quantum) versus an exact $2\times$-larger classical floor $\|P_{SC} - q \otimes c\|_1 \ge 4(p_1 - q_1) c_1 \ge \frac{4(p_1 - q_1)}{k}$ (saturated identically), and establish the \emph{Maximally-Entangled Correlated-Catalyst No-Go Law}: for every $p \not\prec q$ and every uniform catalyst $\omega_C = u_k$ ($k \ge 1$), $\|\rho_{SC} - \rho_S \otimes u_k\|_1 \ge 2\Delta_{\mathrm{maj}}(p \to q)$ and $I(S:C)_\rho \ge \frac{2}{\ln 2}\Delta_{\mathrm{maj}}^2$ remain strictly bounded away from zero independently of $k$ (Theorem~\ref{thm:correlated}). Fifth, we prove the universal all-$d$, all-$n$ multi-copy probabilistic ceiling $P_{\max}(p^{\otimes n} \to q^{\otimes n}) \le \frac{1 - (1 - \frac{r-1}{r} P_0)^n}{1 - r^{-n}}$ ($r = \operatorname{rank}(q)$), establishing exact $2$-copy super-multiplicativity ($P_2 = \frac{4 P_0 - P_0^2}{3} > P_0$), $3$-copy non-monotonicity ($P_2 > P_0 > P_3$), and the strict all-$P_0$ hierarchy separating qubit catalysis above $2$-copy conversion (Theorem~\ref{thm:multicopy}). Twenty-six supporting cleared-denominator integer algebraic and positivity identities/inequalities are formally proved in standalone zero-Mathlib Lean~4.36.0 (zero \texttt{sorry}) alongside an AST-audited zero-float SymPy verification suite.
+\end{abstract}
+
+\section{Introduction and Majorization--Vidal Framework}\label{sec:intro}
+
+Let $\Delta_d^{\downarrow} := \{p = (p_1, \dots, p_d) \in \RR_{\ge 0}^d : p_1 \ge p_2 \ge \dots \ge p_d \ge 0,\; \sum_{i=1}^d p_i = 1\}$ denote the ordered probability simplex of Schmidt coefficients of bipartite pure states $\ket{\psi_p} = \sum_{i=1}^d \sqrt{p_i}\ket{ii} \in \CC^d \otimes \CC^d$. For any $v \in \RR_{\ge 0}^N$ with non-increasing rearrangement $v^{\downarrow}$, define its prefix (Ky Fan) sums and tail (Vidal) sums by
+\begin{equation}\label{eq:prefix-tail}
+S_m(v) := \sum_{i=1}^m v_i^{\downarrow}, \qquad
+E_\ell(v) := \sum_{i=\ell}^N v_i^{\downarrow} = \sum_{i=1}^N v_i - S_{\ell - 1}(v) \qquad (1 \le m, \ell \le N),
+\end{equation}
+with $S_0(v) := 0$. By Nielsen's theorem~\cite{Nielsen1999}, deterministic LOCC conversion $\ket{\psi_p} \to \ket{\psi_q}$ is possible if and only if $p$ is majorized by $q$ ($p \prec q$), meaning $S_m(p) \le S_m(q)$ (equivalently $E_m(p) \ge E_m(q)$) for every $1 \le m \le d$. When deterministic conversion fails ($p \not\prec q$), Vidal's theorem~\cite{Vidal1999} determines the exact maximum probabilistic LOCC success probability:
+\begin{equation}\label{eq:vidal}
+P_{\max}(p \to q) := \min\!\left(\{1\} \cup \left\{\frac{E_\ell(p)}{E_\ell(q)} : 1 \le \ell \le d,\; E_\ell(q) > 0\right\}\right) \in [0, 1].
+\end{equation}
+Equivalently, $P_{\max}(p \to q)$ is the largest $P \in [0, 1]$ such that $p$ weakly super-majorizes $P q$ ($E_\ell(p) \ge P E_\ell(q)$ for all $1 \le \ell \le d$, written $p \succ^w P q$).
+
+Jonathan and Plenio~\cite{JonathanPlenio1999} discovered that tensoring with an auxiliary bipartite pure \emph{catalyst} $\ket{\chi_c}$ ($c \in \Delta_k^{\downarrow}$) returned intact can unlock strictly forbidden deterministic transitions ($p \otimes c \prec q \otimes c$ despite $p \not\prec q$, known as \emph{trumping}) starting at $d = 4$, and can strictly boost probabilistic LOCC conversion ($P_{\max}(p \otimes c \to q \otimes c) > P_{\max}(p \to q)$) already at $d = 3$. Subsequent foundational results established unbounded catalyst dimension~\cite{DaftuarKlimesh2001}, $2$-qubit catalyst characterizations~\cite{Sun2005}, probabilistic catalysis conditions~\cite{FengDuanYing2005}, multi-copy LOCC activation and telescoping catalysts~\cite{Bandyopadhyay2002,Duan2005}, complete asymptotic/arbitrary-dimension trumping via R\'enyi/Burg monotones~\cite{Turgut2007,Klimesh2007,AubrunNechita2008}, minimal catalyst bounds~\cite{SandersGour2009}, and correlated entanglement catalysis collapsing all R\'enyi obstructions to von Neumann entropy~\cite{Muller2018,Kondra2021,Wilming2021,Lipka2021,Rubboli2022,Datta2023}. Yet sharp, non-asymptotic closed laws relating catalyst spectrum, finite dimension $k$, system dimension $d$, finite copy count $n$, and residual correlations have remained open. We resolve five core structural problems summarized in Table~\ref{tab:summary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the five exact non-asymptotic structural theorems established in Sections~\ref{sec:kck}--\ref{sec:multicopy}.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.70cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
+\toprule
+\textbf{Result / Regime} & \textbf{Exact Closed Law} & \textbf{Key Geometric Feature} & \textbf{Proof Mechanism} \\
+\midrule
+\textbf{Thm.~\ref{thm:kck}} All-$d$, all-$k$ catalytic ceiling \& sharpness & $P_{\max}(p \otimes c \to q \otimes c) \le \frac{P_0}{k c_k}$;\newline $P_0(p^{(k)}(t) \to q^{(k)}(t)) = k t$ & Sharp for all $k \ge 2, t \in (0, 1/k]$; $h_2(t) \to 0$ gives $P_c/P_0 \to \infty$ & Discrete tail convexity + Jensen \& 4-breakpoint Lorenz curve \\
+\textbf{Thm.~\ref{thm:qutrit-renyi}} Qutrit--qubit envelope \& R\'enyi ceiling & $P_c \le \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$ ($d=3, k=2$);\newline $P_c \le \inf_{\alpha \le 1}\bigl(\frac{\sum p_i^\alpha}{\sum q_i^\alpha}\bigr)^{1/\alpha}$ & Peak $\frac{P_c}{\sqrt{P_0}} = \sqrt{\frac{8}{7}}$ at $P_0^* = \frac{2}{7}$; $d = 3$ vs.\ $d = 4$ phase transition & 1-var reduction $u = q_3/E_2(q)$ + Karamata super-majorization \\
+\textbf{Thm.~\ref{thm:d4-sep}} $d = 4$ polytope \& bidirectional separation & 5 constraints ($\le 9$ endpoints);\newline $n_{\min} = 2, k_{\min} = 3$ vs.\ $k_{\min} = 2, n_{\min} \to \infty$ & Fixed $c^* = (\frac{5}{8}, \frac{3}{8})$ catalyzes family with $n_{\min} > \frac{10(1-5\eta)}{43\eta}$ & Exact piecewise-linear LP + Bernoulli $S_{n+1}$ lower bound \\
+\textbf{Thm.~\ref{thm:correlated}} Correlated catalysis \& uniform no-go & $\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 \ge 2(p_1 - q_1)c_1$ (Q) vs.\ $4(p_1 - q_1)c_1$ (C); $\ge 2\Delta_{\mathrm{maj}}$ for $u_k$ & Exact $2\times$ quantum-vs.-classical gap; uniform $u_k$ never vanishes in $k$ & Dual trace-norm witness + 4-block zero-marginal $L^1$ doubling \\
+\textbf{Thm.~\ref{thm:multicopy}} Multi-copy ceiling \& hierarchy & $P_{\max}(p^{\otimes n} \to q^{\otimes n}) \le \frac{1-(1-\frac{r-1}{r}P_0)^n}{1 - r^{-n}}$;\newline $P_c^{\mathrm{qubit}} > \frac{4 P_0 - P_0^2}{3} > P_0 > P_0^2$ & Exact 2-copy super-multiplicativity \& 3-copy non-monotonicity & Tail ratio monotonicity + exact quartic factorization \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal All-\texorpdfstring{$d$}{d}, All-\texorpdfstring{$k$}{k} Catalytic Amplification Floor and Sharpness}\label{sec:kck}
+
+Our first theorem establishes a universal three-line bound linking the catalytic amplification of Vidal's optimal LOCC probability to the smallest eigenvalue $c_k$ of any $k$-dimensional catalyst $c \in \Delta_k^{\downarrow}$, and proves that this bound is attained with exact equality for every catalyst dimension $k \ge 2$ and every tail weight $t = c_k \in (0, 1/k]$.
+
+\begin{theorem}[Universal $k c_k$ Catalytic Amplification Ceiling and Exact All-$k$ Sharpness]\label{thm:kck}
+Let $d \ge 2$ and $k \ge 1$.
+\begin{enumerate}
+\item[(a)] \textbf{Universal Amplification Ceiling and Deterministic Floor:} For every $p, q \in \Delta_d^{\downarrow}$ and every catalyst $c = (c_1 \ge \dots \ge c_k > 0) \in \Delta_k^{\downarrow}$,
+\begin{equation}\label{eq:kck-ceiling}
+P_{\max}(p \otimes c \to q \otimes c) \;\le\; \frac{P_{\max}(p \to q)}{k\, c_k}.
+\end{equation}
+In particular, whenever deterministic catalysis holds ($p \otimes c \prec q \otimes c$, so $P_{\max}(p \otimes c \to q \otimes c) = 1$),
+\begin{equation}\label{eq:kck-det-floor}
+P_{\max}(p \to q) \;\ge\; k\, c_k.
+\end{equation}
+\item[(b)] \textbf{Exact All-$k$, All-$t$ Constructive Sharpness:} For every integer $k \ge 2$ and every $t \in (0, 1/k]$, set $d := k + 2$ and define the $(k - 1, 1)$ two-level catalyst and $(k + 2)$-dimensional pure states
+\begin{equation}\label{eq:sharp-family}
+\begin{aligned}
+c^{(k)}(t) &:= \Bigl(\underbrace{\tfrac{1 - t}{k - 1}, \dots, \tfrac{1 - t}{k - 1}}_{k - 1},\; t\Bigr) \in \Delta_k^{\downarrow},\\
+p^{(k)}(t) &:= \Bigl(\underbrace{\tfrac{1}{k}, \dots, \tfrac{1}{k}}_{k - 1},\; \tfrac{1}{k} - t^2,\; \tfrac{t^2}{2},\; \tfrac{t^2}{2}\Bigr) \in \Delta_{k+2}^{\downarrow}, \qquad
+q^{(k)}(t) := \Bigl(1 - t,\; \underbrace{\tfrac{t}{k}, \dots, \tfrac{t}{k}}_{k},\; 0\Bigr) \in \Delta_{k+2}^{\downarrow}.
+\end{aligned}
+\end{equation}
+Then $p^{(k)}(t) \otimes c^{(k)}(t) \prec q^{(k)}(t) \otimes c^{(k)}(t)$ (deterministic catalysis, $P_c = 1$), while the single-copy Vidal probability equals
+\begin{equation}\label{eq:sharp-hit}
+P_{\max}\bigl(p^{(k)}(t) \to q^{(k)}(t)\bigr) = k\, t = k\, c_k^{(k)}(t)
+\end{equation}
+identically, saturating~\eqref{eq:kck-ceiling}--\eqref{eq:kck-det-floor} for every $k \ge 2$ and every $t \in (0, 1/k]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Fix any index $m \in \{1, \dots, d\}$ with $E_m(q) > 0$, and let $r := d - m + 1 \in \{1, \dots, d\}$. By definition, $E_{(m-1)k + 1}(v)$ is the minimum sum of $r k$ entries of a $dk$-vector $v$. Choosing the specific block $\{m, \dots, d\} \times \{1, \dots, k\}$ of size $r k$ inside $p \otimes c$ gives the exact upper bound
+\[
+E_{(m-1)k + 1}(p \otimes c) \;\le\; \sum_{i=m}^d \sum_{j=1}^k p_i c_j \;=\; E_m(p).
+\]
+Conversely, let $B \subset \{1, \dots, d\} \times \{1, \dots, k\}$ be a subset of size $|B| = r k$ attaining $E_{(m-1)k + 1}(q \otimes c)$, and let $b_j := |\{i : (i, j) \in B\}| \in \{0, 1, \dots, d\}$ ($\sum_{j=1}^k b_j = r k$). Define $f(b) := \sum_{i = d - b + 1}^d q_i$ for $b \in \{0, 1, \dots, d\}$ ($f(0) = 0$). Because $q_d \le q_{d-1} \le \dots \le q_1$, the first differences $f(b) - f(b - 1) = q_{d - b + 1}$ are non-decreasing in $b$, so $f$ extends to a convex piecewise-linear function on $[0, d]$. Using $c_j \ge c_k$ for all $j \in \{1, \dots, k\}$ and Jensen's inequality gives
+\[
+E_{(m-1)k + 1}(q \otimes c)
+= \sum_{j=1}^k c_j \sum_{(i, j) \in B} q_i
+\;\ge\; c_k \sum_{j=1}^k f(b_j)
+\;\ge\; k\, c_k\, f\!\left(\frac{1}{k}\sum_{j=1}^k b_j\right)
+= k\, c_k\, f(r)
+= k\, c_k\, E_m(q).
+\]
+Hence $P_{\max}(p \otimes c \to q \otimes c) \le E_{(m-1)k+1}(p \otimes c) / E_{(m-1)k+1}(q \otimes c) \le E_m(p) / (k c_k E_m(q))$. Taking the minimum over all $m$ with $E_m(q) > 0$ proves~\eqref{eq:kck-ceiling} and~\eqref{eq:kck-det-floor} (noting $k c_k \le 1$, so the trivial $1$ term is also dominated).
+
+\emph{Part (b).} Fix $k \ge 2$ and $t \in (0, 1/k]$, and write $s := \frac{1 - t}{k - 1} \ge t$ (since $k t \le 1$). First verify valid descending probability vectors: $1 - t \ge \frac{k - 1}{k} \ge \frac{1}{k} > \frac{t}{k}$, and $\frac{1}{k} - t^2 - \frac{t^2}{2} = \frac{1}{k} - \frac{3}{2} t^2 \ge \frac{2k - 3}{2k^2} > 0$. For the single-copy Vidal probability of $p^{(k)}(t) \to q^{(k)}(t)$: for $1 \le m \le k$, $E_m(p) = \frac{k - m + 1}{k}$ while $E_m(q) = \frac{k - m + 2}{k} t$ (for $m \ge 2$), giving $E_m(p)/E_m(q) = \frac{k - m + 1}{(k - m + 2) t} \ge \frac{1}{2 t} \ge \frac{k}{2} \ge 1 \ge k t$; at $m = k + 1$, $E_{k+1}(p) = t^2$ and $E_{k+1}(q) = \frac{t}{k}$, giving $E_{k+1}(p)/E_{k+1}(q) = k t \le 1$; and $E_{k+2}(q) = 0$. Thus $P_{\max}(p^{(k)}(t) \to q^{(k)}(t)) = k t = k c_k^{(k)}(t)$, proving~\eqref{eq:sharp-hit}.
+
+To prove $p^{(k)}(t) \otimes c^{(k)}(t) \prec q^{(k)}(t) \otimes c^{(k)}(t)$, list the $k(k + 2)$ entries of $q^{(k)} \otimes c^{(k)}$ in exact non-increasing order (using $(1 - t) t \ge \frac{t}{k} s \iff (k - 1)(1 - t) \ge \frac{1 - t}{k}$):
+\begin{itemize}
+\item $(1 - t) s$ ($k - 1$ times), $(1 - t) t$ ($1$ time), $\frac{t}{k} s$ ($k(k - 1)$ times), $\frac{t^2}{k}$ ($k$ times), and $0$ ($k$ times).
+\end{itemize}
+Its piecewise-linear concave Lorenz curve $L_q(m) := S_m(q^{(k)} \otimes c^{(k)})$ has only four interior breakpoints: $(k - 1,\, (1 - t)^2)$, $(k,\, 1 - t)$, $(k^2,\, 1 - t^2)$, and $(k^2 + k,\, 1)$. Meanwhile, $p^{(k)} \otimes c^{(k)}$ consists of six flat groups: Group~1: $\frac{s}{k}$ ($(k - 1)^2$ times); Group~2: $(\frac{1}{k} - t^2) s$ ($k - 1$ times); Group~3: $\frac{t}{k}$ ($k - 1$ times); Group~4: $(\frac{1}{k} - t^2) t$ ($1$ time); Group~5: $\frac{t^2}{2} s$ ($2(k - 1)$ times); Group~6: $\frac{t^3}{2}$ ($2$ times). Because $\frac{s}{k} \ge \max\bigl((\frac{1}{k} - t^2)s, \frac{t}{k}\bigr)$ and $\min\bigl((\frac{1}{k} - t^2)s, \frac{t}{k}\bigr) \ge (\frac{1}{k} - t^2) t \ge \frac{t^2}{2} s \ge \frac{t^3}{2}$ (using $\frac{1}{k} - t^2 \ge \frac{k - 1}{k^2} \ge \frac{t(1 - t)}{2(k - 1)}$ since $2(k-1)^2 \ge k$ for all $k \ge 2$), the top $k^2$ entries of $p^{(k)} \otimes c^{(k)}$ are always Groups~1--4 regardless of the relative order of Groups~2 and~3. By concavity of $L_q$ and $L_p$, it suffices to check $L_p(m) \le L_q(m)$ at every breakpoint $m$ of $L_p$:
+\begin{enumerate}
+\item \emph{After Group~1 ($m = (k - 1)^2$):} For $k = 2$, $m = 1$ gives $\frac{1 - t}{2} \le (1 - t)^2 \iff t \le \frac{1}{2}$. For $k \ge 3$, $m \in [k, k^2]$ gives $L_q((k-1)^2) = (1 - t)\bigl(1 + \frac{k^2 - 3k + 1}{k(k - 1)} t\bigr) > 1 - t > \frac{k - 1}{k}(1 - t) = L_p((k - 1)^2)$.
+\item \emph{After Groups~1+2 or~1+3 ($m = k(k - 1) \in [k, k^2]$):} $L_q(k(k - 1)) = (1 - t)\bigl(1 + \frac{k - 2}{k - 1} t\bigr)$. For Groups~1+2, $(1 - t^2)(1 - t) \le 1 - t \le L_q(k(k - 1))$. For Groups~1+3, $L_q(k(k - 1)) - \frac{k - 1}{k} = \frac{1}{k(k - 1)}\bigl((k - 1) - k t - k(k - 2) t^2\bigr) \ge \frac{k - 2}{k(k - 1)}\bigl(1 - \frac{1}{k}\bigr) \ge 0$ using $k t \le 1$.
+\item \emph{After Groups~1+2+3 ($m = k^2 - 1 \in [k, k^2]$):} $L_q(k^2 - 1) - L_p(k^2 - 1) = \frac{t}{k} - t^3 - \frac{t(1 - t)}{k(k - 1)} = \frac{t}{k(k - 1)}\bigl((k - 2) + t - k(k - 1) t^2\bigr) \ge \frac{t(k - 2)(1 - t)}{k(k - 1)} \ge 0$ using $k t \le 1$.
+\item \emph{After Group~4 ($m = k^2$):} $L_p(k^2) = 1 - t^2 = L_q(k^2)$ identically.
+\item \emph{After Group~5 ($m = k^2 + 2(k - 1) \ge k^2 + k$):} $L_q(m) = 1 \ge L_p(m)$ (at $k = 2$, $m = 6 = k^2 + k$ and $L_q$ is linear on $[4, 6]$).
+\end{enumerate}
+Hence $p^{(k)}(t) \otimes c^{(k)}(t) \prec q^{(k)}(t) \otimes c^{(k)}(t)$ for all $k \ge 2$ and all $t \in (0, 1/k]$.
+\end{proof}
+
+\begin{corollary}[Maximally Entangled Catalyst Uselessness and Vanishing-Entropy Amplification]\label{cor:vanishing-ent}
+From Theorem~\ref{thm:kck}:
+\begin{enumerate}
+\item[(a)] Setting $c = u_k := (\frac{1}{k}, \dots, \frac{1}{k})$ ($c_k = 1/k$) in~\eqref{eq:kck-ceiling} yields $P_{\max}(p \otimes u_k \to q \otimes u_k) \le P_{\max}(p \to q)$ (hence exact equality) in one line, recovering the uselessness of maximally entangled catalysts for both deterministic and probabilistic LOCC~\cite{JonathanPlenio1999,FengDuanYing2005}.
+\item[(b)] Taking $k = 2, d = 4$ in~\eqref{eq:sharp-family} and letting $t \to 0^+$, the qubit catalyst $c^{(2)}(t) = (1 - t, t)$ has vanishing entanglement entropy $H(c^{(2)}(t)) = h_2(t) \sim t \log_2(1/t) \to 0$, yet deterministically catalyzes ($P_c = 1$) a transition with arbitrarily tiny single-copy probability $P_0 = 2t \to 0$ (amplification $P_c / P_0 = \frac{1}{2t} \to \infty$).
+\end{enumerate}
+\end{corollary}
+
+\section{Exact Global Qutrit--Qubit Envelope and All-\texorpdfstring{$\alpha$}{alpha} R\'enyi Probabilistic Ceiling}\label{sec:qutrit-renyi}
+
+In sharp contrast to Corollary~\ref{cor:vanishing-ent}(b) at $d = 4$, deterministic catalysis is impossible in $d = 3$ (qutrits)~\cite{JonathanPlenio1999}, while probabilistic catalysis can strictly boost $P_{\max}$~\cite{FengDuanYing2005}. We now determine the exact global envelope over all qutrit states and all qubit catalysts, and prove a catalyst-dimension-free all-$\alpha$ R\'enyi probabilistic ceiling governing all $d \ge 2$, $k \ge 1$, and $n \ge 1$.
+
+\begin{theorem}[Global Qutrit--Qubit Envelope and All-$\alpha$ R\'enyi Ceiling]\label{thm:qutrit-renyi}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Qutrit--Qubit Envelope ($d = 3, k = 2$):} For all $p, q \in \Delta_3^{\downarrow}$ and any qubit catalyst $c_2 \in \Delta_2^{\downarrow}$, with $P_0 := P_{\max}(p \to q)$,
+\begin{equation}\label{eq:qutrit-envelope}
+P_{\max}(p \otimes c_2 \to q \otimes c_2) \;\le\; \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}.
+\end{equation}
+Equality in~\eqref{eq:qutrit-envelope} is attained for every $P_0 \in (0, 1]$ by $p = (1 - \frac{P_0}{2}, \frac{P_0}{4}, \frac{P_0}{4})$, $q = (\frac{1}{2}, \frac{1}{2}, 0)$, and $c_2 = (1 - t^*, t^*)$ with $t^* = \frac{s^*}{2 + s^*}$ and $s^* = \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{2(2 - P_0)}$. Moreover, the square-root amplification ratio obeys the universal sharp ceiling
+\begin{equation}\label{eq:sqrt-peak}
+\max_{p, q \in \Delta_3^{\downarrow},\; c_2 \in \Delta_2^{\downarrow}} \frac{P_{\max}(p \otimes c_2 \to q \otimes c_2)}{\sqrt{P_{\max}(p \to q)}} \;=\; \sqrt{\frac{8}{7}},
+\end{equation}
+attained uniquely at $P_0^* = \frac{2}{7}$, $p^* = (\frac{6}{7}, \frac{1}{14}, \frac{1}{14})$, $q^* = (\frac{1}{2}, \frac{1}{2}, 0)$, and $c_2^* = (\frac{3}{4}, \frac{1}{4})$ (where $P_c^* = \frac{4}{7} = 2 P_0^*$).
+\item[(b)] \textbf{Catalyst-Dimension-Free All-$\alpha$ R\'enyi Probabilistic Ceiling:} For every $d \ge 2$, every $p, q \in \Delta_d^{\downarrow}$, every finite catalyst $c \in \Delta_k^{\downarrow}$ ($k \ge 1$), and every copy count $n \ge 1$,
+\begin{equation}\label{eq:renyi-ceiling}
+\begin{aligned}
+\max\!\Bigl(P_{\max}(p \otimes c \to q \otimes c),\;& P_{\max}(p^{\otimes n} \to q^{\otimes n})^{1/n}\Bigr)\\
+&\;\le\; \min\!\left(1,\; \inf_{\alpha \in (-\infty, 1]} \left(\frac{\sum_{i=1}^d p_i^\alpha}{\sum_{i=1}^d q_i^\alpha}\right)^{1/\alpha}\right)
+=: P_{\mathrm{R\acute{e}nyi}}(p \to q),
+\end{aligned}
+\end{equation}
+with the convention $0^\alpha := +\infty$ for $\alpha < 0$ (so $\alpha < 0$ terms are finite iff $\operatorname{supp}(p) \supseteq \operatorname{supp}(q)$), $\alpha \to 0$ giving the exact geometric-mean ceiling $\bigl(\prod_{i=1}^d p_i / q_i\bigr)^{1/d}$, and $\alpha \to -\infty$ recovering $p_d / q_d$. In particular, for $d = 3$, $p_\varepsilon = (1 - \varepsilon, \frac{\varepsilon}{2}, \frac{\varepsilon}{2})$, $q = (\frac{1}{2}, \frac{1}{2}, 0)$ ($\varepsilon \in (0, \frac{1}{2})$), $P_{\max}(p_\varepsilon \otimes c_k \to q \otimes c_k) \le \min\bigl(\frac{1}{2} + \sqrt{2\varepsilon} + \varepsilon,\, \inf_{\alpha \in (0, 1)}(2^{\alpha - 1}(1-\varepsilon)^\alpha + \varepsilon^\alpha)^{1/\alpha}\bigr) \to 0$ as $\varepsilon \to 0^+$ across \emph{all} catalyst dimensions $k \ge 1$, establishing a sharp dimensional phase transition between $d = 3$ and $d = 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $c_2 = (1 - t, t)$ ($0 < t \le \frac{1}{2}$) and $x := \frac{t}{1 - t} \in (0, 1]$. Set $E_2(p) := p_2 + p_3 = 1 - p_1$ and $E_2(q) := q_2 + q_3 = 1 - q_1$. If $P_0 = 1$, then~\eqref{eq:qutrit-envelope} reads $P_c \le 1$; if $P_0 = p_3 / q_3$ (with $q_3 > 0$), then $P_c \le E_6(p \otimes c_2)/E_6(q \otimes c_2) = (p_3 t)/(q_3 t) = P_0 \le \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$ since $16 P_0 - 7 P_0^2 - 9 P_0^2 = 16 P_0(1 - P_0) \ge 0$. Assume therefore $P_0 = E_2(p) / E_2(q) < 1$ (so $E_2(p) = P_0 E_2(q)$). At $\ell = 2$, $E_2(p \otimes c_2) = 1 - p_1(1 - t) = (1 - t)(E_2(p) + x)$ and $E_2(q \otimes c_2) = (1 - t)(E_2(q) + x)$, yielding $P_c \le \frac{x + E_2(p)}{x + E_2(q)}$. At $\ell = 3$, removing $\{p_1(1 - t), p_1 t\}$ gives $E_3(p \otimes c_2) \le E_2(p) = (1 - t)(1 + x) E_2(p)$, while the top two entries of $q \otimes c_2$ are $q_1(1 - t)$ and $\max(q_1 t, q_2(1 - t))$. If $q_1 t \ge q_2(1 - t)$, then $E_3(q \otimes c_2) = E_2(q)$ and hence $P_c \le E_2(p)/E_2(q) = P_0$. Otherwise $q_2(1 - t) > q_1 t$ (i.e.\ $x < q_2 / q_1$), so $E_3(q \otimes c_2) = (1 - t)(q_3 + x)$, giving
+\[
+P_c \;\le\; \min\!\left(\frac{x + E_2(p)}{x + E_2(q)},\;\; \frac{(1 + x) E_2(p)}{q_3 + x}\right).
+\]
+Set $s := \frac{x}{E_2(q)} > 0$ and $u := \frac{q_3}{E_2(q)} \in [0, \frac{1}{2}]$ (as $q_3 \le q_2$). Since $q_1 \ge q_2 = (1 - u) E_2(q)$, we have $1 - E_2(q) \ge (1 - u) E_2(q) \implies E_2(q) \le \frac{1}{2 - u}$, and $x < \frac{q_2}{q_1} = \frac{(1 - u) E_2(q)}{1 - E_2(q)}$ implies $s < \frac{1 - u}{1 - E_2(q)} \le \frac{1 - u}{1 - \frac{1}{2 - u}} = 2 - u$. Consequently,
+\[
+\frac{(1 + x) E_2(p)}{q_3 + x}
+= P_0 \frac{1 + s E_2(q)}{s + u}
+\;\le\; P_0 \frac{1 + \frac{s}{2 - u}}{s + u}
+= P_0 \frac{2 - u + s}{(2 - u)(s + u)}
+\;\le\; P_0 \frac{2 + s}{2 s},
+\]
+where the final inequality holds for every $u \in [0, \frac{1}{2}]$ and $s \in (0, 2 - u]$ by the exact polynomial identity
+\[
+(2 + s)(2 - u)(s + u) - 2 s(2 - u + s)
+= u\bigl(2(2 - u) + s(2 - u - s)\bigr) \;\ge\; 0
+\]
+(strictly positive for $u > 0$). Thus $P_c \le \min\bigl(\frac{s + P_0}{s + 1},\, P_0 \frac{2 + s}{2 s}\bigr)$. Because the first branch is strictly increasing in $s > 0$ and the second is strictly decreasing, their maximum over $s > 0$ is attained at their unique positive intersection $(2 - P_0) s^2 - P_0 s - 2 P_0 = 0$, namely $s^* = \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{2(2 - P_0)} \in (0, 2]$, yielding $P_c \le \frac{s^* + P_0}{s^* + 1} = \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$.
+
+For attainment on $p = (1 - \frac{P_0}{2}, \frac{P_0}{4}, \frac{P_0}{4})$, $q = (\frac{1}{2}, \frac{1}{2}, 0)$, $c_2 = (1 - t^*, t^*)$ with $x^* = \frac{s^*}{2} \in (0, 1]$ ($t^* = \frac{s^*}{2 + s^*} \le \frac{1}{2}$), we have $E_2(q) = \frac{1}{2}$, $u = 0$, $E_2(p) = \frac{P_0}{2}$, and both $\ell = 2$ and $\ell = 3$ equal $P_c^* := \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$, while $\ell = 4$ gives $E_4(p \otimes c_2)/E_4(q \otimes c_2) = \frac{P_0 (2 - t^*)}{4 \cdot (t^*/2)} = \frac{P_0(4 + s^*)}{2 s^*} > P_0 \frac{2 + s^*}{2 s^*} = P_c^*$ (and $E_5(q \otimes c_2) = E_6(q \otimes c_2) = 0$). Finally, by Cauchy--Schwarz,
+\[
+\frac{P_c^*}{\sqrt{P_0}} = \frac{\sqrt{P_0} + \sqrt{7}\sqrt{\frac{16 - 7 P_0}{7}}}{4}
+\;\le\; \frac{\sqrt{(1 + 7)\bigl(P_0 + \frac{16 - 7 P_0}{7}\bigr)}}{4}
+= \frac{\sqrt{128/7}}{4} = \sqrt{\frac{8}{7}},
+\]
+with equality if and only if $7 P_0 = \frac{16 - 7 P_0}{7} \iff 7 P_0 = 2 \iff P_0 = \frac{2}{7}$, giving $s^* = \frac{2}{3}$, $t^* = \frac{1}{4}$, and $P_c^* = \frac{4}{7}$.
+
+\emph{Part (b).} Let $P := P_{\max}(p \otimes c \to q \otimes c)$, so $u := p \otimes c$ weakly super-majorizes $v := P(q \otimes c)$ ($E_\ell(u) \ge E_\ell(v)$ for all $1 \le \ell \le d k$). By the Hardy--Littlewood--P\'olya--Karamata theorem for concave non-decreasing functions $\phi$ on $(0, \infty)$ (extended by continuity to $0$), $\sum_{r} \phi(u_r) \ge \sum_{r} \phi(v_r)$. Applying this to:
+\begin{itemize}
+\item $\phi_\alpha(x) = x^\alpha$ for $\alpha \in (0, 1)$: $F_\alpha(p) F_\alpha(c) = F_\alpha(u) \ge F_\alpha(v) = P^\alpha F_\alpha(q) F_\alpha(c)$, where $F_\alpha(w) := \sum_i w_i^\alpha$; dividing by $F_\alpha(c) > 0$ gives $P \le (F_\alpha(p)/F_\alpha(q))^{1/\alpha}$.
+\item $\phi_\alpha(x) = -x^\alpha$ for $\alpha < 0$ (when $\operatorname{supp}(p) \supseteq \operatorname{supp}(q)$): $-F_\alpha(u) \ge -F_\alpha(v) \implies P^\alpha \ge F_\alpha(p)/F_\alpha(q)$, and raising to the negative power $1/\alpha < 0$ reverses the inequality back to $P \le (F_\alpha(p)/F_\alpha(q))^{1/\alpha}$.
+\item $\phi_0(x) = \ln x$ ($\alpha \to 0$): $k\sum_{i=1}^d \ln p_i + d\sum_{j=1}^k \ln c_j \ge d k \ln P + k\sum_{i=1}^d \ln q_i + d\sum_{j=1}^k \ln c_j \implies P \le \bigl(\prod_{i=1}^d p_i / q_i\bigr)^{1/d}$.
+\end{itemize}
+The identical argument applied to $p^{\otimes n} \succ^w P_n q^{\otimes n}$ yields $P_n^{1/n} \le (F_\alpha(p)/F_\alpha(q))^{1/\alpha}$ via $F_\alpha(p^{\otimes n}) = F_\alpha(p)^n$. For $p_\varepsilon = (1 - \varepsilon, \frac{\varepsilon}{2}, \frac{\varepsilon}{2})$ and $q = (\frac{1}{2}, \frac{1}{2}, 0)$, evaluating at $\alpha = \frac{1}{2}$ yields $P_{\max}(p_\varepsilon \otimes c_k \to q \otimes c_k) \le \bigl(\frac{\sqrt{1-\varepsilon} + \sqrt{2\varepsilon}}{\sqrt{2}}\bigr)^2 \le (\frac{1}{\sqrt{2}} + \sqrt{\varepsilon})^2 = \frac{1}{2} + \sqrt{2\varepsilon} + \varepsilon < 1$ for $\varepsilon < \frac{3}{2} - \sqrt{2}$, while taking $\alpha = \frac{2}{\ln(1/\varepsilon)} \to 0^+$ gives $(2^{\alpha - 1} + \varepsilon^\alpha)^{1/\alpha} \to (\frac{1}{2} + e^{-2})^{\frac{1}{2}\ln(1/\varepsilon)} = \varepsilon^{\frac{1}{2}\ln\frac{1}{1/2 + e^{-2}}} \to 0$ uniformly over all $k \ge 1$.
+\end{proof}
+
+\section{Exact \texorpdfstring{$d = 4$}{d = 4} Qubit-Catalysis Polytope and Bidirectional Multi-Copy Separation}\label{sec:d4-sep}
+
+In $d = 4$, any catalyzable incomparable pair $(p, q) \in \Delta_4^{\downarrow} \times \Delta_4^{\downarrow}$ necessarily satisfies $p_1 < q_1$, $p_1 + p_2 > q_1 + q_2$, and $p_4 > q_4$~\cite{DaftuarKlimesh2001}. Building on prior qubit-catalyst studies~\cite{Sun2005,Duan2005}, we give a compact five-constraint closed algebraic characterization of qubit catalysis in $d = 4$ and prove complete bidirectional separation between $2$-copy conversion and qubit catalysis---including an explicit family catalyzed by a single fixed qubit catalyst whose multi-copy threshold $n_{\min}(\eta)$ diverges linearly to $+\infty$.
+
+\begin{theorem}[$d = 4$ Qubit-Catalysis Polytope and Multi-Copy Separation]\label{thm:d4-sep}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Closed-Form $d = 4$ Qubit-Catalysis Criterion:} Write $S_2(v) := v_1 + v_2$ and $S_3(v) := 1 - v_4$. Let $p, q \in \Delta_4^{\downarrow}$ satisfy $p_1 < q_1$, $p_4 > q_4$, and $\delta_2 := S_2(p) - S_2(q) > 0$. A qubit catalyst $c_2 = \bigl(\frac{1}{1+x}, \frac{x}{1+x}\bigr)$ ($x \in (0, 1]$) satisfies $p \otimes c_2 \prec q \otimes c_2$ if and only if $x$ obeys the five constraints
+\begin{equation}\label{eq:d4-polytope}
+\begin{aligned}
+x &\ge \frac{S_2(p) - q_1}{q_1}, \qquad
+x \ge \frac{q_4}{p_3 + p_4 - q_4},\\
+S_2(p) + x p_1 &\le \max\bigl(S_3(q),\, S_2(q) + x q_1\bigr),\\
+S_2(p)(1 + x) &\le \max\bigl(1,\, S_3(q) + x q_1\bigr),\\
+p_4 + x(p_3 + p_4) &\ge \min\bigl(x(1 - q_1),\, q_4 + x(q_3 + q_4)\bigr).
+\end{aligned}
+\end{equation}
+In particular, existence of a qubit catalyst is decidable in exact rational arithmetic by testing at most $9$ rational candidate endpoints and their midpoints.
+\item[(b)] \textbf{Bidirectional Separation Between $2$-Copy Conversion and Qubit Catalysis:}
+\begin{itemize}
+\item \emph{$2$-Copy Convertible ($n_{\min} = 2$), Zero Qubit Catalyst ($k_{\min} = 3$):} The rational pair
+\[
+p = \Bigl(\tfrac{47}{100},\, \tfrac{42}{100},\, \tfrac{9}{100},\, \tfrac{2}{100}\Bigr), \qquad
+q = \Bigl(\tfrac{71}{100},\, \tfrac{14}{100},\, \tfrac{14}{100},\, \tfrac{1}{100}\Bigr)
+\]
+satisfies $p \not\prec q$, $p^{\otimes 2} \prec q^{\otimes 2}$ ($n_{\min} = 2$), admits \emph{no} qubit catalyst ($k_{\min} \ge 3$ because the first and fifth inequalities of~\eqref{eq:d4-polytope} require $x \ge \frac{18}{71}$ and $x \le \frac{1}{4}$, contradicting $\frac{18}{71} > \frac{1}{4}$), and admits an explicit rational qutrit catalyst ($k_{\min} = 3$).
+\item \emph{Single Fixed Qubit Catalyst ($k_{\min} = 2$), Unbounded Multi-Copy Threshold ($n_{\min}(\eta) \to \infty$):} For every $\eta \in (0, \frac{2}{25}]$, define
+\begin{equation}\label{eq:fixed-qubit-family}
+p(\eta) := \Bigl(1 - \tfrac{51}{10}\eta,\; \tfrac{43}{20}\eta,\; \tfrac{19}{10}\eta,\; \tfrac{21}{20}\eta\Bigr), \qquad
+q(\eta) := \bigl(1 - 5\eta,\; 2\eta,\; 2\eta,\; \eta\bigr).
+\end{equation}
+Then $p(\eta) \not\prec q(\eta)$ ($S_2(p(\eta)) - S_2(q(\eta)) = \frac{\eta}{20} > 0$), the \emph{single $\eta$-independent qubit catalyst} $c^* = (\frac{5}{8}, \frac{3}{8})$ deterministically catalyzes $p(\eta) \otimes c^* \prec q(\eta) \otimes c^*$ for every $\eta \in (0, \frac{2}{25}]$, yet $p(\eta)^{\otimes n} \not\prec q(\eta)^{\otimes n}$ for every integer $n$ satisfying
+\begin{equation}\label{eq:nmin-bernoulli}
+1 \;\le\; n \;\le\; \left\lfloor \frac{10(1 - 5\eta)}{43\eta} \right\rfloor \qquad\Longrightarrow\qquad n_{\min}(\eta) = \Omega(1/\eta) \;\longrightarrow\; +\infty \quad (\eta \to 0^+).
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Clearing the common denominator $1 + x > 0$, $p \otimes c_2 \prec q \otimes c_2$ is equivalent to $S_m(p \otimes (1, x)) \le S_m(q \otimes (1, x))$ for $m = 1, \dots, 7$, where $S_m(v \otimes (1, x)) = \max_{a + b = m,\, 0 \le a, b \le 4}\bigl(S_a(v) + x S_b(v)\bigr)$. Since $p_1 < q_1$ and $p_4 > q_4$, $m = 1$ ($p_1 \le q_1$) and $m = 7$ ($1 + x(1 - p_4) \le 1 + x(1 - q_4)$) hold automatically.
+\begin{itemize}
+\item At $m = 2$: $\max(S_2(p), p_1(1 + x)) \le \max(S_2(q), q_1(1 + x))$. Since $S_2(p) > S_2(q)$ and $p_1 < q_1$, this holds iff $S_2(p) \le q_1(1 + x) \iff x \ge \frac{S_2(p) - q_1}{q_1}$.
+\item At $m = 6$: passing to complements of size $2$, $\min(p_4(1 + x), x(p_3 + p_4)) \ge \min(q_4(1 + x), x(q_3 + q_4))$. Since $p_4 > q_4$ and $p_3 + p_4 < q_3 + q_4$, this holds iff $x(p_3 + p_4) \ge q_4(1 + x) \iff x \ge \frac{q_4}{p_3 + p_4 - q_4}$ (with denominator $p_3 + p_4 - q_4 \ge p_4 > 0$).
+\item At $m = 3$: since $x \le 1$ and $v_1 \ge v_2 \ge v_3$, $S_3(v \otimes (1, x)) = \max(S_3(v), S_2(v) + x v_1)$. As $S_3(p) < S_3(q)$, $m = 3$ reduces to $S_2(p) + x p_1 \le \max(S_3(q), S_2(q) + x q_1)$.
+\item At $m = 4$: similarly $S_4(v \otimes (1, x)) = \max(1, S_3(v) + x v_1, S_2(v)(1 + x))$. Because $1 \le 1$ and $S_3(p) + x p_1 < S_3(q) + x q_1$, $m = 4$ reduces to $S_2(p)(1 + x) \le \max(1, S_3(q) + x q_1)$.
+\item At $m = 5$: passing to complements of size $3$, since $x \le 1$ the bottom-$3$ sum of $v \otimes (1, x)$ equals $\min\bigl(x(1 - v_1),\, v_4 + x(v_3 + v_4)\bigr)$. As $1 - p_1 > 1 - q_1$, $m = 5$ reduces to $p_4 + x(p_3 + p_4) \ge \min\bigl(x(1 - q_1),\, q_4 + x(q_3 + q_4)\bigr)$.
+\end{itemize}
+Because each constraint in~\eqref{eq:d4-polytope} is a Boolean combination of at most two linear inequalities in $x$, the feasible set is a finite union of closed subintervals of $(0, 1]$ whose endpoints lie among $\{1\}$ and the $\le 8$ pairwise intersections of the defining affine functions, proving finite rational decidability. (On the Jonathan--Plenio benchmark $p = (\frac{2}{5}, \frac{2}{5}, \frac{1}{10}, \frac{1}{10})$, $q = (\frac{1}{2}, \frac{1}{4}, \frac{1}{4}, 0)$, \eqref{eq:d4-polytope} yields the exact window $x \in [\frac{3}{5}, \frac{2}{3}]$, i.e.\ $t \in [\frac{3}{8}, \frac{2}{5}]$.)
+
+\emph{Part (b).} For $p = (\frac{47}{100}, \frac{42}{100}, \frac{9}{100}, \frac{2}{100})$ and $q = (\frac{71}{100}, \frac{14}{100}, \frac{14}{100}, \frac{1}{100})$, $S_2(p) = \frac{89}{100} > \frac{85}{100} = S_2(q)$ gives $p \not\prec q$, while direct exact rational verification confirms $p^{\otimes 2} \prec q^{\otimes 2}$ ($16$ entries) and $p \otimes c_3 \prec q \otimes c_3$ for the geometric qutrit catalyst $c_3 = (\frac{1}{1 + g + g^2}, \frac{g}{1 + g + g^2}, \frac{g^2}{1 + g + g^2})$ at $g = \frac{1}{5}$ ($c_3 = (\frac{25}{31}, \frac{5}{31}, \frac{1}{31})$). Yet in~\eqref{eq:d4-polytope}, the first constraint requires $x \ge \frac{89 - 71}{71} = \frac{18}{71}$, while the fifth requires $\frac{2}{100} + \frac{11}{100} x \ge \min(\frac{29}{100} x, \frac{1}{100} + \frac{15}{100} x) \iff x \le \max(\frac{2}{18}, \frac{1}{4}) = \frac{1}{4}$ (checking $\frac{1}{9} < \frac{1}{4}$). Since $18 \times 4 = 72 > 71$, no $x \in (0, 1]$ satisfies~\eqref{eq:d4-polytope}, proving $k_{\min} = 3$.
+
+For the $1$-parameter family~\eqref{eq:fixed-qubit-family} with $c^* = (\frac{5}{8}, \frac{3}{8})$ and any $\eta \in (0, \frac{2}{25}]$, both $p(\eta) \otimes c^*$ and $q(\eta) \otimes c^*$ share the exact descending order $(1c_1, 1c_2, 2c_1, 3c_1, 2c_2, 3c_2, 4c_1, 4c_2)$ because every adjacent difference is non-negative on $(0, \frac{2}{25}]$ (the tightest being $p_1 c_2 - p_2 c_1 = \frac{3}{8} - \frac{521}{160}\eta \ge \frac{229}{2000} > 0$). Summing in this exact order yields all seven cumulative gaps as pure positive monomials in $\eta$:
+\[
+\bigl(S_m(q(\eta) \otimes c^*) - S_m(p(\eta) \otimes c^*)\bigr)_{m=1}^{7}
+= \Bigl(\tfrac{1}{16},\; \tfrac{1}{10},\; \tfrac{1}{160},\; \tfrac{11}{160},\; \tfrac{1}{80},\; \tfrac{1}{20},\; \tfrac{3}{160}\Bigr)\eta \;>\; 0,
+\]
+proving $p(\eta) \otimes c^* \prec q(\eta) \otimes c^*$ for all $\eta \in (0, \frac{2}{25}]$. Conversely, for every integer $n \ge 1$, the top $n + 1$ entries of $p(\eta)^{\otimes n}$ are $p_1^n$ and $n$ copies of $p_1^{n-1} p_2$, while the top $n + 1$ entries of $q(\eta)^{\otimes n}$ are $q_1^n$ and $n$ copies of $q_1^{n-1} q_2$ (as $q_2 = q_3 = 2\eta < 1 - 5\eta = q_1$). Writing $s := \frac{\eta}{10}$ ($p_1 = q_1 - s$, $p_2 = q_2 + \frac{3}{2}s$) and applying Bernoulli's inequality $\bigl(\frac{p_1}{q_1}\bigr)^{n-1} = (1 - \frac{s}{q_1})^{n-1} \ge 1 - \frac{(n - 1) s}{q_1}$ gives
+\begin{align*}
+q_1^{1 - n}\bigl(S_{n + 1}(p(\eta)^{\otimes n}) - S_{n + 1}(q(\eta)^{\otimes n})\bigr)
+&= \left(\frac{p_1}{q_1}\right)^{n - 1}(p_1 + n p_2) - (q_1 + n q_2)\\
+&\ge \left(1 - \frac{(n - 1) s}{q_1}\right)\!\left(q_1 - s + n\bigl(q_2 + \tfrac{3}{2}s\bigr)\right) - (q_1 + n q_2)\\
+&= \frac{\eta}{200\, q_1}\Bigl(10 n(1 - 5\eta) - (n - 1)(43 n - 2)\eta\Bigr) \;>\; 0
+\end{align*}
+whenever $(n - 1)(43 n - 2)\eta < 10 n(1 - 5\eta)$, which holds for every $1 \le n \le \lfloor \frac{10(1 - 5\eta)}{43\eta}\rfloor$ (as $(n - 1)(43 n - 2) < 43 n^2$). Thus $p(\eta)^{\otimes n} \not\prec q(\eta)^{\otimes n}$, proving~\eqref{eq:nmin-bernoulli}.
+\end{proof}
+
+\section{Correlated-Catalysis Floors, \texorpdfstring{$2\times$}{2x} Quantum--Classical Gap, and Uniform No-Go}\label{sec:correlated}
+
+Allowing residual correlations between system $S$ and catalyst $C$ in the final joint state $\rho_{SC}$ (with exact marginals $\Tr_C(\rho_{SC}) = \rho_S$ of spectrum $q \in \Delta_d^{\downarrow}$ and $\Tr_S(\rho_{SC}) = \omega_C$ of spectrum $c \in \Delta_k^{\downarrow}$, while $p \otimes c \prec \lambda(\rho_{SC})$) collapses the infinite R\'enyi hierarchy to the single von Neumann entropy inequality $H(p) > H(q)$, with residual mutual information $I(S:C)_\rho \to 0$ achievable in the $k \to \infty$ limit~\cite{Muller2018,Kondra2021,Wilming2021,Rubboli2022}. We establish exact non-asymptotic lower bounds on $\|\rho_{SC} - \rho_S \otimes \omega_C\|_1$ and $I(S:C)_\rho$ at finite catalyst dimension $k$, uncover an exact $2\times$ separation between quantum and classical correlated catalysis, and prove that maximally entangled (uniform) catalysts can \emph{never} achieve vanishing correlations even as $k \to \infty$.
+
+\begin{theorem}[Correlated-Catalysis Residual Correlation Floors, $2\times$ Gap, and Uniform No-Go Law]\label{thm:correlated}
+Let $d \ge 2$, $k \ge 1$, $p, q \in \Delta_d^{\downarrow}$, and $c \in \Delta_k^{\downarrow}$. Let $\rho_{SC}$ be any bipartite quantum state on $\CC^d \otimes \CC^k$ with reduced states $\Tr_C(\rho_{SC}) = \rho_S$ (spectrum $q$) and $\Tr_S(\rho_{SC}) = \omega_C$ (spectrum $c$) satisfying $p \otimes c \prec \lambda(\rho_{SC})$.
+\begin{enumerate}
+\item[(a)] \textbf{Finite-$k$ Residual Correlation Floors and Exact $2\times$ Quantum-vs.-Classical Gap:}
+If $p_1 > q_1$ (where uncorrelated catalysis is impossible for all $k$), then
+\begin{equation}\label{eq:corr-quantum}
+\begin{aligned}
+\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 &\;\ge\; 2(p_1 - q_1) c_1 \;\ge\; \frac{2(p_1 - q_1)}{k},\\
+I(S:C)_\rho &\;\ge\; \frac{2(p_1 - q_1)^2 c_1^2}{\ln 2} \;\ge\; \frac{2(p_1 - q_1)^2}{k^2 \ln 2}\;\mathrm{(bits)}.
+\end{aligned}
+\end{equation}
+If $\rho_{SC}$ is classical (diagonal in the product eigenbasis of $\rho_S \otimes \omega_C$, represented by a joint distribution $P_{SC}$ with marginals $q$ and $c$), then the trace-distance floor doubles exactly:
+\begin{equation}\label{eq:corr-classical}
+\|P_{SC} - q \otimes c\|_1 \;\ge\; 4(p_1 - q_1) c_1 \;\ge\; \frac{4(p_1 - q_1)}{k}.
+\end{equation}
+Analogously, if $q_d > p_d$, then $\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 \ge 2(q_d - p_d) c_k$ (quantum) and $\|P_{SC} - q \otimes c\|_1 \ge 4(q_d - p_d) c_k$ (classical). The quantum factor~$2$ is sharp among zero-marginal Hermitian operators (attained by the Bell difference $M = \ket{\Phi^+}\bra{\Phi^+} - \ket{\Psi^-}\bra{\Psi^-}$ on $\CC^2 \otimes \CC^2$, which has $\Tr_C M = \Tr_S M = 0$ and $\|M\|_1 = 2\lambda_{\max}(M)$), while the classical factor~$4$ in~\eqref{eq:corr-classical} is attained with exact equality on $p = (\frac{1}{2}, \frac{1}{6}, \frac{1}{6}, \frac{1}{6})$, $q = (\frac{9}{20}, \frac{9}{20}, \frac{1}{10}, 0)$, $c = (\frac{1}{2}, \frac{1}{2})$.
+\item[(b)] \textbf{Maximally-Entangled (Uniform) Correlated-Catalyst No-Go Law:} For every $p \not\prec q$ and every uniform catalyst $\omega_C = u_k$ ($c = (\frac{1}{k}, \dots, \frac{1}{k})$) of \emph{arbitrary dimension} $k \ge 1$,
+\begin{equation}\label{eq:uniform-nogo}
+\|\rho_{SC} - \rho_S \otimes u_k\|_1 \;\ge\; 2\,\Delta_{\mathrm{maj}}(p \to q) \;>\; 0,
+\qquad
+I(S:C)_\rho \;\ge\; \frac{2}{\ln 2}\,\Delta_{\mathrm{maj}}(p \to q)^2 \;>\; 0\;\mathrm{(bits)},
+\end{equation}
+where $\Delta_{\mathrm{maj}}(p \to q) := \max_{1 \le m \le d - 1}\bigl(S_m(p) - S_m(q)\bigr)_+ > 0$ is strictly independent of $k$. Thus maximally entangled catalysts can never achieve vanishing residual correlation as $k \to \infty$; equality in $\|\rho_{SC} - \rho_S \otimes u_k\|_1 = 2\Delta_{\mathrm{maj}}(p \to q)$ is attained for every even $k = 2m$ on $p = (\frac{1}{2}, \frac{1}{6}, \frac{1}{6}, \frac{1}{6})$, $q = (\frac{9}{20}, \frac{9}{20}, \frac{1}{10}, 0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $p \otimes c \prec \lambda(\rho_{SC})$, $\lambda_1(\rho_{SC}) \ge \lambda_1(p \otimes c) = p_1 c_1$, while $\|\rho_S \otimes \omega_C\|_\infty = q_1 c_1$. Let $\ket{v_1}$ be a unit top eigenvector of $\rho_{SC}$. By the variational trace-norm formula $\frac{1}{2}\|A\|_1 = \max_{0 \le \Pi \le I}\Tr(\Pi A)$ for traceless Hermitian $A := \rho_{SC} - \rho_S \otimes \omega_C$, setting $\Pi := \ket{v_1}\bra{v_1}$ yields
+\[
+\frac{1}{2}\|\rho_{SC} - \rho_S \otimes \omega_C\|_1
+\;\ge\; \bra{v_1}\rho_{SC}\ket{v_1} - \bra{v_1}(\rho_S \otimes \omega_C)\ket{v_1}
+\;\ge\; p_1 c_1 - q_1 c_1 = (p_1 - q_1) c_1 \;\ge\; \frac{p_1 - q_1}{k},
+\]
+as $c_1 \ge 1/k$. Quantum Pinsker's inequality $I(S:C)_\rho = D(\rho_{SC}\|\rho_S \otimes \omega_C) \ge \frac{1}{2\ln 2}\|\rho_{SC} - \rho_S \otimes \omega_C\|_1^2$ yields the second bound in~\eqref{eq:corr-quantum}. For the tail case $q_d > p_d$, $\lambda_{dk}(\rho_{SC}) \le p_d c_k < q_d c_k = \lambda_{\min}(\rho_S \otimes \omega_C)$, so choosing $\Pi = I - \ket{v_{dk}}\bra{v_{dk}}$ gives $\frac{1}{2}\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 \ge (q_d - p_d) c_k$.
+
+Now suppose $\rho_{SC}$ is classical, with matrix difference $M := P_{SC} - q \otimes c \in \RR^{d \times k}$ obeying $\sum_j M_{ij} = 0$ for all $i$ and $\sum_i M_{ij} = 0$ for all $j$. Pick $(i^*, j^*)$ attaining the largest entry of $P_{SC}$, so $a := M_{i^* j^*} = P_{SC}(i^*, j^*) - q_{i^*} c_{j^*} \ge p_1 c_1 - q_1 c_1 = (p_1 - q_1) c_1 > 0$. Partitioning $M$ into four disjoint blocks around $(i^*, j^*)$ gives:
+\[
+\sum_{j \neq j^*} M_{i^* j} = -a, \qquad
+\sum_{i \neq i^*} M_{i j^*} = -a, \qquad
+\sum_{i \neq i^*,\, j \neq j^*} M_{ij} = -\sum_{i \neq i^*} M_{i j^*} = +a.
+\]
+By the triangle inequality on each of the four disjoint blocks, $\|M\|_1 \ge |a| + |-a| + |-a| + |a| = 4 a \ge 4(p_1 - q_1) c_1$, proving~\eqref{eq:corr-classical} (and identically $4(q_d - p_d) c_k$ when picking the minimal entry of $P_{SC}$). Direct evaluation confirms $\Tr_C M = \Tr_S M = 0$ and $\|M\|_1 = 2$ for $M = \ket{\Phi^+}\bra{\Phi^+} - \ket{\Psi^-}\bra{\Psi^-}$, while for $p = (\frac{1}{2}, \frac{1}{6}, \frac{1}{6}, \frac{1}{6})$, $q = (\frac{9}{20}, \frac{9}{20}, \frac{1}{10}, 0)$, $u_2 = (\frac{1}{2}, \frac{1}{2})$ (note $H(p) \approx 1.7925 > 1.3690 \approx H(q)$ bits), the joint matrix
+\[
+P_{SC}^{(2)} := \begin{pmatrix}
+\frac{1}{4} & \frac{1}{5} \\[4pt]
+\frac{1}{5} & \frac{1}{4} \\[4pt]
+\frac{1}{20} & \frac{1}{20} \\[4pt]
+0 & 0
+\end{pmatrix}
+\]
+has exact marginals $(q, u_2)$, satisfies $p \otimes u_2 \prec P_{SC}^{(2)}$, and achieves $\|P_{SC}^{(2)} - q \otimes u_2\|_1 = 4 \cdot \frac{1}{40} = \frac{1}{10} = 4(p_1 - q_1) c_1$.
+
+\emph{Part (b).} Pick $m \in \{1, \dots, d - 1\}$ maximizing $S_m(p) - S_m(q) = \Delta_{\mathrm{maj}}(p \to q) > 0$. Because $u_k$ repeats every eigenvalue $k$ times with weight $1/k$, $S_{m k}(p \otimes u_k) = S_m(p)$ and $S_{m k}(\rho_S \otimes u_k) = S_m(q)$ identically for every $k \ge 1$. Let $\Pi_{m k}$ be the rank-$mk$ projector onto the top $mk$ eigenvectors of $\rho_{SC}$. By Ky Fan's variational principle, $\Tr\bigl(\Pi_{mk}(\rho_S \otimes u_k)\bigr) \le S_{mk}(\rho_S \otimes u_k) = S_m(q)$, whereas $\Tr(\Pi_{mk} \rho_{SC}) = S_{mk}(\lambda(\rho_{SC})) \ge S_{mk}(p \otimes u_k) = S_m(p)$. Hence
+\[
+\frac{1}{2}\|\rho_{SC} - \rho_S \otimes u_k\|_1
+\;\ge\; \Tr\bigl(\Pi_{mk}(\rho_{SC} - \rho_S \otimes u_k)\bigr)
+\;\ge\; S_m(p) - S_m(q) = \Delta_{\mathrm{maj}}(p \to q),
+\]
+and Pinsker's inequality gives $I(S:C)_\rho \ge \frac{2}{\ln 2}\Delta_{\mathrm{maj}}(p \to q)^2$. For every even $k = 2m$, taking $P_{SC}^{(2m)} := P_{SC}^{(2)} \otimes u_m$ preserves marginals $(q, u_{2m})$ and $p \otimes u_{2m} \prec P_{SC}^{(2m)}$ while attaining $\|P_{SC}^{(2m)} - q \otimes u_{2m}\|_1 = \|P_{SC}^{(2)} - q \otimes u_2\|_1 = \frac{1}{10} = 2\Delta_{\mathrm{maj}}(p \to q)$.
+\end{proof}
+
+\section{Multi-Copy Probabilistic Ceiling and Catalytic Dominance}\label{sec:multicopy}
+
+Finally, we compare catalytic probabilistic amplification against $n$-copy parallel LOCC conversion $P_{\max}(p^{\otimes n} \to q^{\otimes n})$, proving an exact universal all-$d$, all-$n$ rank-dependent ceiling, exact $2$-copy super-multiplicativity ($P_2 > P_0$) versus $3$-copy non-monotonicity ($P_2 > P_0 > P_3$), and strict dominance of qubit catalysis over $2$-copy conversion across all $P_0 \in (0, 1)$.
+
+\begin{theorem}[Universal Multi-Copy Probabilistic Ceiling, Non-Monotonicity, and Hierarchy]\label{thm:multicopy}
+Let $d \ge 2$ and $n \ge 1$.
+\begin{enumerate}
+\item[(a)] \textbf{Universal Rank-$r$, $n$-Copy Probabilistic Ceiling and Non-Monotonicity:} For every $p, q \in \Delta_d^{\downarrow}$ with $r := \operatorname{rank}(q) \in \{2, \dots, d\}$ and $P_0 := P_{\max}(p \to q) \in (0, 1]$,
+\begin{equation}\label{eq:multicopy-ceiling}
+P_{\max}(p^{\otimes n} \to q^{\otimes n})
+\;\le\; \frac{1 - \bigl(1 - \frac{r - 1}{r} P_0\bigr)^n}{1 - r^{-n}},
+\end{equation}
+provided $P_0$ is attained at $\ell = 2$ (or universally for every $p, q \in \Delta_3^{\downarrow}$, where $\ell \in \{2, 3\}$ and $\ell = 3$ gives $P_{\max}(p^{\otimes n} \to q^{\otimes n}) \le P_0^n$ which lies strictly below~\eqref{eq:multicopy-ceiling}). At $n = 2$,~\eqref{eq:multicopy-ceiling} simplifies to the exact quadratic ceiling
+\begin{equation}\label{eq:n2-ceiling}
+P_{\max}(p^{\otimes 2} \to q^{\otimes 2}) \;\le\; \frac{2 r P_0 - (r - 1) P_0^2}{r + 1} \;<\; \frac{2 r}{r + 1}\, P_0.
+\end{equation}
+On $p_\varepsilon = (1 - \varepsilon, \frac{\varepsilon}{2}, \frac{\varepsilon}{2})$ and $q = (\frac{1}{2}, \frac{1}{2}, 0)$ ($d = 3, r = 2$, $P_0 = 2\varepsilon \in (0, 1]$),~\eqref{eq:n2-ceiling} is attained with exact equality $P_{\max}(p_\varepsilon^{\otimes 2} \to q^{\otimes 2}) = \frac{4 P_0 - P_0^2}{3} > P_0$ for every $P_0 \in (0, 1)$, whereas at $n = 3$ one has $P_{\max}(p_\varepsilon^{\otimes 3} \to q^{\otimes 3}) = 8(3\varepsilon^2 - 2\varepsilon^3)$ for every $\varepsilon \in (0, \frac{4 - \sqrt{11}}{5}]$, exhibiting strict $n$-copy non-monotonicity $P_{\max}(p_\varepsilon^{\otimes 2} \to q^{\otimes 2}) > P_{\max}(p_\varepsilon \to q) > P_{\max}(p_\varepsilon^{\otimes 3} \to q^{\otimes 3})$ for every $\varepsilon \in (0, \frac{3 - \sqrt{7}}{4})$.
+\item[(b)] \textbf{Strict All-$P_0$ Dominance of Qubit Catalysis Over $2$-Copy Conversion in $d = 3$:} For every $P_0 \in (0, 1)$,
+\begin{equation}\label{eq:d3-hierarchy}
+P_0^2 \;<\; P_0 \;<\; \frac{4 P_0 - P_0^2}{3} \;<\; \frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4},
+\end{equation}
+where the gap between qubit catalysis and $2$-copy conversion is certified identically by
+\begin{equation}\label{eq:quartic-gap}
+9\bigl(16 P_0 - 7 P_0^2\bigr) - \bigl(13 P_0 - 4 P_0^2\bigr)^2
+= 8 P_0(1 - P_0)\bigl(18 - 11 P_0 + 2 P_0^2\bigr) \;>\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $a := E_2(q) = 1 - q_1$. Since $\operatorname{rank}(q) = r$, $q_1 \ge 1/r$ and hence $a \le \frac{r - 1}{r}$. When $P_0 = E_2(p)/E_2(q)$ ($E_2(p) = P_0 a$), evaluating~\eqref{eq:vidal} at $\ell = 2$ on $p^{\otimes n} \to q^{\otimes n}$ yields
+\[
+P_{\max}(p^{\otimes n} \to q^{\otimes n})
+\;\le\; \frac{E_2(p^{\otimes n})}{E_2(q^{\otimes n})}
+= \frac{1 - (1 - P_0 a)^n}{1 - (1 - a)^n}
+=: \Phi_n(a; P_0).
+\]
+Writing $x := 1 - a \in [\frac{1}{r}, 1)$ and $y := 1 - P_0 a \in (x, 1)$ (so $1 - y = P_0(1 - x)$, i.e.\ $P_0 = \frac{1 - y}{1 - x}$), differentiating $\Phi_n(a; P_0) = \frac{1 - y^n}{1 - x^n}$ with respect to $a$ gives
+\begin{align*}
+\frac{\partial \Phi_n}{\partial a} \;\ge\; 0
+&\;\iff\; n P_0 y^{n-1}(1 - x^n) \;\ge\; n x^{n-1}(1 - y^n) \\
+&\;\iff\; \frac{1 - x^n}{x^{n-1}(1 - x)} \;\ge\; \frac{1 - y^n}{y^{n-1}(1 - y)}
+\;\iff\; \sum_{j=0}^{n-1} x^{-j} \;\ge\; \sum_{j=0}^{n-1} y^{-j},
+\end{align*}
+which holds strictly term-by-term for every $n \ge 2$ since $0 < x < y < 1$ implies $x^{-j} > y^{-j}$ for all $j \ge 1$! Evaluating at $a = \frac{r - 1}{r}$ proves~\eqref{eq:multicopy-ceiling}, and expanding $n = 2$ gives $\frac{1 - (1 - \frac{r-1}{r} P_0)^2}{1 - r^{-2}} = \frac{2 r P_0 - (r - 1) P_0^2}{r + 1}$. In $d = 3$, the only other possible binding index for $P_0$ is $\ell = 3$ ($P_0 = p_3/q_3$), where $E_{3^n}(p^{\otimes n})/E_{3^n}(q^{\otimes n}) = P_0^n \le P_0 \le \Phi_n(\frac{r-1}{r}; P_0)$.
+
+For $p_\varepsilon = (1 - \varepsilon, \frac{\varepsilon}{2}, \frac{\varepsilon}{2})$ and $q = (\frac{1}{2}, \frac{1}{2}, 0)$ ($r = 2$, $P_0 = 2\varepsilon \in (0, 1]$): at $n = 2$, $q^{\otimes 2}$ has four equal entries $\frac{1}{4}$ and five zeros, so $E_m(q^{\otimes 2}) = \frac{5 - m}{4}$ ($1 \le m \le 4$); meanwhile $p_\varepsilon^{\otimes 2}$ has top entries $(1 - \varepsilon)^2$ ($1$ time), $\frac{\varepsilon(1-\varepsilon)}{2}$ ($4$ times), and $\frac{\varepsilon^2}{4}$ ($4$ times), giving exact ratios $E_2(p_\varepsilon^{\otimes 2})/E_2(q^{\otimes 2}) = \frac{2\varepsilon - \varepsilon^2}{3/4} = \frac{4 P_0 - P_0^2}{3}$, $E_3(p_\varepsilon^{\otimes 2})/E_3(q^{\otimes 2}) = \frac{(3\varepsilon - \varepsilon^2)/2}{1/2} = \frac{3}{2}P_0 - \frac{1}{4}P_0^2 \ge \frac{4 P_0 - P_0^2}{3}$, and $E_4(p_\varepsilon^{\otimes 2})/E_4(q^{\otimes 2}) = \frac{\varepsilon}{1/4} = 4\varepsilon = 2 P_0 > \frac{4 P_0 - P_0^2}{3}$. Hence $P_{\max}(p_\varepsilon^{\otimes 2} \to q^{\otimes 2}) = \frac{4 P_0 - P_0^2}{3} > P_0$ identically. At $n = 3$, $q^{\otimes 3}$ has eight equal entries $\frac{1}{8}$, and $p_\varepsilon^{\otimes 3}$ has top entry $(1 - \varepsilon)^3$ ($1$ time) followed by $\frac{\varepsilon}{2}(1 - \varepsilon)^2$ ($6$ times); at $m = 8$ (the last nonzero entry of $q^{\otimes 3}$), $E_8(p_\varepsilon^{\otimes 3}) = 1 - (1 - \varepsilon)^3 - 3\varepsilon(1 - \varepsilon)^2 = 3\varepsilon^2 - 2\varepsilon^3$ and $E_8(q^{\otimes 3}) = \frac{1}{8}$, yielding ratio $8(3\varepsilon^2 - 2\varepsilon^3)$ (which is the global minimum over $m = 1, \dots, 8$ for every $\varepsilon \in (0, \frac{4 - \sqrt{11}}{5}]$, since $E_2(p_\varepsilon^{\otimes 3})/E_2(q^{\otimes 3}) - 8(3\varepsilon^2 - 2\varepsilon^3) = \frac{24}{7}\varepsilon(5\varepsilon^2 - 8\varepsilon + 1) \ge 0$ and concavity of $E_m(p_\varepsilon^{\otimes 3})$ on $m \in [2, 8]$ places the minimum of the ratio to linear $E_m(q^{\otimes 3}) = \frac{9 - m}{8}$ at an endpoint $m \in \{2, 8\}$). Comparing $8(3\varepsilon^2 - 2\varepsilon^3) < 2\varepsilon \iff 8\varepsilon^2 - 12\varepsilon + 1 > 0 \iff \varepsilon < \frac{3 - \sqrt{7}}{4}$ (with $\frac{3 - \sqrt{7}}{4} < \frac{4 - \sqrt{11}}{5}$) proves strict non-monotonicity.
+
+\emph{Part (b).} For $P_0 \in (0, 1)$, $P_0^2 < P_0 < \frac{4 P_0 - P_0^2}{3}$ follows from $P_0(1 - P_0) > 0$. For the final strict inequality, $\frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4} > \frac{4 P_0 - P_0^2}{3} \iff 3\sqrt{16 P_0 - 7 P_0^2} > 13 P_0 - 4 P_0^2 > 0$, which upon squaring reduces to~\eqref{eq:quartic-gap}, strictly positive for all $P_0 \in (0, 1)$ since $8(18 - 11 P_0 + 2 P_0^2) = (4 P_0 - 11)^2 + 23 > 0$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90]
+% ===================== PANEL (a): Exact d=3 Probabilistic Catalysis vs 2-Copy Hierarchy =====================
+\begin{scope}[shift={(0,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.15, 6.10) {(a) Qutrit ($d = 3$) Conversion Hierarchy vs.\ $P_0$};
+  % Axes: P_0 in [0, 1] -> x = P_0 * 5.8 (0..5.8); P in [0, 1] -> y = P * 3.40 (0..3.40)
+  \draw[->,thick] (0,0) -- (6.20,0) node[below right,font=\footnotesize] {$P_0$};
+  \draw[->,thick] (0,0) -- (0,5.85);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Optimal Probability $P_{\max}$};
+
+  \foreach \xv/\lbl in {0.00/{$0$}, 1.16/{$0.2$}, 2.32/{$0.4$}, 3.48/{$0.6$}, 4.64/{$0.8$}, 5.80/{$1.0$}} {
+    \draw (\xv, 0) -- (\xv, -0.10);
+    \node[below,font=\scriptsize] at (\xv, -0.12) {\lbl};
+  }
+  \foreach \yv/\lbl in {0.00/{$0.0$}, 0.68/{$0.2$}, 1.36/{$0.4$}, 2.04/{$0.6$}, 2.72/{$0.8$}, 3.40/{$1.0$}} {
+    \draw (0, \yv) -- (-0.10, \yv);
+    \node[left,font=\scriptsize] at (-0.12, \yv) {\lbl};
+  }
+
+  % Curve 1: Qubit catalysis envelope (P0 + sqrt(16*P0 - 7*P0^2))/4
+  \draw[very thick,blue!75!black]
+    plot[domain=0.001:1.0,samples=80] ({\x*5.80}, {((\x + sqrt(16*\x - 7*\x*\x))/4)*3.40});
+  % Curve 2: 2-copy super-multiplicative (4*P0 - P0^2)/3
+  \draw[very thick,teal!70!black]
+    plot[domain=0:1.0,samples=60] ({\x*5.80}, {((4*\x - \x*\x)/3)*3.40});
+  % Curve 3: Single-copy diagonal P_0
+  \draw[thick,gray!80,dashed] (0,0) -- (5.80,3.40);
+  % Curve 4: Naive independent 2-copy P_0^2
+  \draw[thick,red!70!black,densely dotted]
+    plot[domain=0:1.0,samples=50] ({\x*5.80}, {(\x*\x)*3.40});
+
+  % Peak marker at P_0^* = 2/7 = 0.2857 -> x = 1.657, P_c^* = 4/7 = 0.5714 -> y = 1.943
+  \draw[densely dotted,orange!85!black] (1.657, 0) -- (1.657, 1.943) -- (0, 1.943);
+  \fill[orange!85!black] (1.657, 1.943) circle (2.6pt);
+  \node[anchor=west,font=\scriptsize,orange!80!black,fill=white,inner sep=1.5pt] (peaklbl) at (0.18, 2.98) {$(\tfrac{2}{7},\, \tfrac{4}{7})$: $\tfrac{P_c}{\sqrt{P_0}} = \sqrt{\tfrac{8}{7}}$};
+  \draw[->,thick,orange!80!black,shorten >=3pt] (1.28, 2.78) -- (1.657, 1.943);
+
+  % Legend strictly above y=3.55
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.25, 3.60) {%
+    \renewcommand{\arraystretch}{1.38}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\draw[very thick,blue!75!black] (0,0) -- (0.45,0); & Qubit catalysis: $\tfrac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,teal!70!black] (0,0) -- (0.45,0); & $2$-copy LOCC ($r=2$): $\tfrac{4 P_0 - P_0^2}{3}$ \\
+      \tikz[baseline=-0.5ex]\draw[thick,gray!80,dashed] (0,0) -- (0.45,0); & Single-copy Vidal $P_0$ \\
+      \tikz[baseline=-0.5ex]\draw[thick,red!70!black,densely dotted] (0,0) -- (0.45,0); & Independent $2$-copy $P_0^2$
+    \end{tabular}%
+  };
+\end{scope}
+
+% ===================== PANEL (b): Fixed Qubit Catalyst c*=(5/8,3/8) vs Diverging n_min(eta) =====================
+\begin{scope}[shift={(8.45,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.15, 6.10) {(b) Fixed Qubit $c^* = (\tfrac{5}{8}, \tfrac{3}{8})$ vs.\ $n_{\min}(\eta)$};
+  % Axes: 1/eta in [12.5, 100] -> x = (1/eta - 10) * (5.80 / 90) (0..5.80); n_min in [0, 26] -> y = n * (3.40 / 26)
+  \draw[->,thick] (0,0) -- (6.20,0) node[below right,font=\footnotesize] {$1/\eta$};
+  \draw[->,thick] (0,0) -- (0,5.85);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Required Copies $n_{\min}$ / Dim.\ $k_{\min}$};
+
+  \foreach \inv/\lbl in {12.5/{$12.5$}, 25/{$25$}, 50/{$50$}, 75/{$75$}, 100/{$100$}} {
+    \draw ({(\inv - 10)*5.80/90}, 0) -- ({(\inv - 10)*5.80/90}, -0.10);
+    \node[below,font=\scriptsize] at ({(\inv - 10)*5.80/90}, -0.12) {\lbl};
+  }
+  \foreach \nv in {0, 5, 10, 15, 20, 25} {
+    \draw (0, {\nv*3.40/26}) -- (-0.10, {\nv*3.40/26});
+    \node[left,font=\scriptsize] at (-0.12, {\nv*3.40/26}) {$\nv$};
+  }
+
+  % Curve 1: Analytic Bernoulli lower bound 10*(1/eta - 5)/43 + 1
+  \draw[very thick,red!75!black,dashed]
+    plot[domain=12.5:100,samples=60] ({(\x - 10)*5.80/90}, {((10*(\x - 5)/43 + 1)*3.40/26)});
+  % Exact verified S_{n+1} violation points: (12.5, 3), (20, 5), (33.33, 8), (50, 12), (100, 24)
+  \draw[very thick,blue!75!black]
+    ({(12.5-10)*5.80/90}, {3*3.40/26}) -- ({(20-10)*5.80/90}, {5*3.40/26}) --
+    ({(33.33-10)*5.80/90}, {8*3.40/26}) -- ({(50-10)*5.80/90}, {12*3.40/26}) --
+    ({(100-10)*5.80/90}, {24*3.40/26});
+  \foreach \inv/\nv in {12.5/3, 20/5, 33.33/8, 50/12, 100/24} {
+    \fill[blue!75!black] ({(\inv - 10)*5.80/90}, {\nv*3.40/26}) circle (2.2pt);
+  }
+  % Curve 3: Constant catalyst dimension k_min = 2 (fixed c* = (5/8, 3/8))
+  \draw[very thick,teal!70!black]
+    ({(12.5-10)*5.80/90}, {2*3.40/26}) -- ({(100-10)*5.80/90}, {2*3.40/26});
+  \foreach \inv in {12.5, 20, 33.33, 50, 100} {
+    \fill[teal!70!black] ({(\inv - 10)*5.80/90}, {2*3.40/26}) circle (2.0pt);
+  }
+
+  % Legend strictly above y=3.55
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.25, 3.60) {%
+    \renewcommand{\arraystretch}{1.38}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\fill[blue!75!black] (0.22,0) circle (2pt); & Exact $S_{n+1}$ lower bound on $n_{\min}(\eta)$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,red!75!black,dashed] (0,0) -- (0.45,0); & Bernoulli bound $\tfrac{10(1 - 5\eta)}{43\eta} + 1$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,teal!70!black] (0,0) -- (0.45,0); & Fixed qubit catalyst $c^* = (\tfrac{5}{8}, \tfrac{3}{8})$ ($k_{\min} = 2$)
+    \end{tabular}%
+  };
+\end{scope}
+\end{tikzpicture}
+\caption{Exact probabilistic catalysis hierarchy and unbounded catalyst-vs.-multi-copy separation. \textbf{(a)}~Qutrit ($d = 3$) global hierarchy (Theorems~\ref{thm:qutrit-renyi} and~\ref{thm:multicopy}): qubit catalysis (blue) strictly dominates $2$-copy LOCC (teal), single-copy Vidal $P_0$ (gray), and independent $P_0^2$ (red) for every $P_0 \in (0, 1)$, hitting its unique square-root peak $\sqrt{8/7}$ at $(P_0^*, P_c^*) = (\frac{2}{7}, \frac{4}{7})$ (orange). \textbf{(b)}~Linear multi-copy divergence $n_{\min}(\eta) \to \infty$ (blue, with analytic Bernoulli floor in red) on the $d = 4$ family~\eqref{eq:fixed-qubit-family} despite deterministic catalysis by the single $\eta$-independent qubit catalyst $c^* = (\frac{5}{8}, \frac{3}{8})$ ($k_{\min} = 2$, teal; Theorem~\ref{thm:d4-sep}).}
+\label{fig:catalysis}
+\end{figure}
+
+\section{Independent Verification Artifacts and Scope Boundary}\label{sec:verification}
+
+All quantitative pillars of Theorems~\ref{thm:kck}--\ref{thm:multicopy} are backed by two independent verification artifacts in \url{https://github.com/lluiseriksson/quantum-entanglement-catalysis-geometry}:
+
+\begin{enumerate}\raggedright
+\item \textbf{Standalone Zero-Mathlib Lean 4.36.0 Formalization} (\code{lean/QuantumEntanglementCatalysis.lean}, \code{lean/AuditAxioms.lean}):
+  Contains $26$ formally proved cleared-denominator integer algebraic and positivity theorems compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero external imports, and audited via {\footnotesize\texttt{\#print axioms}} to depend exclusively on Lean~4 core axioms:
+  \begin{itemize}\raggedright
+  \item \emph{Theorem~\ref{thm:kck} \& Corollary~\ref{cor:vanishing-ent} ($5$ theorems):} \code{tail_convexity_jensen_split}, \code{universal_k_ck_amplification_ceiling}, \code{sharp_k2_d4_all_t_majorization}, \code{sharp_all_k_family_identities}, and \code{max_entangled_useless_and_unbounded_amplification}.
+  \item \emph{Theorem~\ref{thm:qutrit-renyi} ($4$ theorems):} \code{qutrit_qubit_core_factorization}, \code{qutrit_qubit_envelope_discriminant_and_beats_P0}, \code{qutrit_qubit_sqrt_peak_8_over_7}, and \code{d3_renyi_half_strictly_below_one}.
+  \item \emph{Theorem~\ref{thm:d4-sep} ($6$ theorems):} \code{d4_qubit_polytope_denominators_pos}, \code{witness_2copy_yes_qubit_cat_no_certificate}, \code{fixed_qubit_catalyst_family_ordering}, \code{fixed_qubit_catalyst_family_all_7_majorization}, \code{fixed_qubit_catalyst_nmin_bernoulli_divergence}, and \code{jonathan_plenio_exact_qubit_window}.
+  \item \emph{Theorem~\ref{thm:correlated} ($5$ theorems):} \code{correlated_catalysis_c1_floor}, \code{classical_zero_marginal_4block_doubling}, \code{correlated_catalysis_exact_saturation_4x2}, \code{uniform_catalyst_nogo_k_independent}, and \code{correlated_catalysis_tail_obstruction}.
+  \item \emph{Theorem~\ref{thm:multicopy} ($6$ theorems):} \code{multicopy_n2_rank_r_ceiling_identity}, \code{multicopy_2copy_beats_single_copy_strict}, \code{multicopy_3copy_nonmonotonicity_below_P0}, \code{qubit_catalysis_beats_2copy_all_P0}, \code{multicopy_n2_ceiling_le_one}, and \code{d3_vs_d4_dimensional_phase_transition}.
+  \end{itemize}
+\item \textbf{Zero-Float Exact Symbolic and Rational Suite} (\code{scripts/verify_quantum_entanglement_catalysis.py}, \code{tests/test_quantum_entanglement_catalysis.py}):
+  Six \code{pytest} test functions using exact rational and symbolic \code{SymPy} arithmetic exclusively, enforced by a static AST audit (\code{ZERO_FLOAT_AST_CLEAN}):
+  \begin{itemize}\raggedright
+  \item Exact all-$k$ ($k = 2, 3, 4, 5, 6$, dimensions $d = 4, \dots, 8$) deterministic sharpness verification of $P_{\max}(p^{(k)}(t) \to q^{(k)}(t)) = k t = k c_k^{(k)}(t)$ and maximally entangled catalyst uselessness;
+  \item Exact symbolic derivation of the qutrit--qubit envelope $\frac{P_0 + \sqrt{16 P_0 - 7 P_0^2}}{4}$, unique $\sqrt{8/7}$ peak at $P_0^* = \frac{2}{7}$, and all-$\alpha$ R\'enyi ceilings at $\alpha \in \{-2, -1, 0, \frac{1}{2}\}$;
+  \item Exact rational $d = 4$ polytope checks (Jonathan--Plenio window $[\frac{3}{5}, \frac{2}{3}]$), $2$-copy-yes/qubit-no/qutrit-yes witness, symbolic all-$7$ majorization for fixed $c^* = (\frac{5}{8}, \frac{3}{8})$, and exact $S_{n+1}$ violations up to $n = 23$ at $\eta = \frac{1}{100}$;
+  \item Exact $4 \times 2$, $4 \times 4$, and $4 \times 6$ classical correlated-catalysis matrices saturating $\|P_k - q \otimes u_k\|_1 = 2\Delta_{\mathrm{maj}} = \frac{1}{10}$ and the exact $4 \times 4$ zero-marginal Bell operator achieving $\|M\|_1 = 2\lambda_{\max}(M)$;
+  \item Exact $2$-copy and $3$-copy Vidal probabilities confirming $P_2 = \frac{4 P_0 - P_0^2}{3} > P_0 > P_3 = 8(3\varepsilon^2 - 2\varepsilon^3)$ and symbolic verification of the quartic hierarchy gap~\eqref{eq:quartic-gap}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection*{Scope Boundary and Open Problems}
+
+Our exact laws address bipartite pure-state deterministic and probabilistic LOCC catalysis, multi-copy LOCC activation, and correlated catalysis under the pure-state majorization spectrum condition $p \otimes c \prec \lambda(\rho_{SC})$. Four open questions emerge naturally:
+\begin{enumerate}
+\item \textbf{Exact qutrit ($d = 3$) envelope for $k \ge 3$ catalysts:} While Theorem~\ref{thm:qutrit-renyi}(a) closes $d = 3, k = 2$ completely and Theorem~\ref{thm:qutrit-renyi}(b) bounds all $k \ge 1$ via $P_{\mathrm{R\acute{e}nyi}}(p \to q)$, determining whether $\sup_{k, c} P_{\max}(p \otimes c \to q \otimes c) = P_{\mathrm{R\acute{e}nyi}}(p \to q)$ holds identically in $d = 3$ (and closing the exact finite-$k$ envelope for $k \ge 3$) remains open.
+\item \textbf{Minimal dimension $d_{\min}(k)$ for saturating $P_0 = k c_k$:} Theorem~\ref{thm:kck}(b) saturates $P_0 = k c_k$ in dimension $d = k + 2$ for every $k \ge 2$; whether $d = 4$ already suffices to saturate $P_0 = k c_k$ for $k \ge 3$ remains open.
+\item \textbf{Sharp universal lower bound on $k_{\min}(p \to q)$ across $\Delta_4^{\downarrow}$:} Characterizing the exact minimal catalyst dimension $k_{\min}$ as a closed function of $(p, q)$ near the boundary of the Turgut--Klimesh R\'enyi cone remains open.
+\item \textbf{Exact quantum saturation of $2(p_1 - q_1)/k$ in correlated catalysis:} Theorem~\ref{thm:correlated}(a) proves the sharp factor~$2$ on zero-marginal Hermitian Bell operators and saturates the classical factor~$4$ explicitly; constructing an exact bipartite quantum state $\rho_{SC}$ with $p \otimes c \prec \lambda(\rho_{SC})$ achieving $\|\rho_{SC} - \rho_S \otimes \omega_C\|_1 < 4(p_1 - q_1) c_1$ (down to $2(p_1 - q_1) c_1$) is an inviting quantum marginal problem.
+\end{enumerate}
+
+\section*{Acknowledgments and AI-Assistance Disclosure}
+
+The author thanks the open-source Lean~4 and SymPy communities for verification tooling. Computational exploration, Lean~4 formalization drafting, zero-float symbolic verification scripting, and manuscript typesetting were assisted by Google Antigravity, with all mathematical statements, proofs, and verification artifacts audited and approved by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{AubrunNechita2008}
+G.~Aubrun and I.~Nechita,
+\emph{Catalytic majorization and $\ell_p$ norms},
+Commun.\ Math.\ Phys.\ \textbf{278}, 133--144 (2008).
+
+\bibitem{Bandyopadhyay2002}
+S.~Bandyopadhyay, V.~Roychowdhury, and U.~Sen,
+\emph{Classification of nonasymptotic bipartite pure-state entanglement transformations},
+Phys.\ Rev.\ A \textbf{65}, 052315 (2002).
+
+\bibitem{DaftuarKlimesh2001}
+S.~Daftuar and M.~Klimesh,
+\emph{Mathematical structure of entanglement catalysis},
+Phys.\ Rev.\ A \textbf{64}, 042314 (2001).
+
+\bibitem{Datta2023}
+C.~Datta, T.~V.~Kondra, M.~Miller, and A.~Streltsov,
+\emph{Catalysis of entanglement and other quantum resources},
+Rep.\ Prog.\ Phys.\ \textbf{86}, 116002 (2023).
+
+\bibitem{Duan2005}
+R.~Duan, Y.~Feng, X.~Li, and M.~Ying,
+\emph{Multiple-copy entanglement transformation and entanglement catalysis},
+Phys.\ Rev.\ A \textbf{71}, 042319 (2005).
+
+\bibitem{FengDuanYing2005}
+Y.~Feng, R.~Duan, and M.~Ying,
+\emph{Catalyst-assisted probabilistic entanglement transformation},
+IEEE Trans.\ Inf.\ Theory \textbf{51}, 1090--1101 (2005).
+
+\bibitem{JonathanPlenio1999}
+D.~Jonathan and M.~B.~Plenio,
+\emph{Entanglement-assisted local manipulation of pure quantum states},
+Phys.\ Rev.\ Lett.\ \textbf{83}, 3566--3569 (1999).
+
+\bibitem{Klimesh2007}
+M.~Klimesh,
+\emph{Inequalities that collectively completely characterize the catalytic majorization relation},
+arXiv:0709.3680 (2007).
+
+\bibitem{Kondra2021}
+T.~V.~Kondra, C.~Datta, and A.~Streltsov,
+\emph{Catalytic transformations of pure entangled states},
+Phys.\ Rev.\ Lett.\ \textbf{127}, 150503 (2021).
+
+\bibitem{Lipka2021}
+P.~Lipka-Bartosik and P.~Skrzypczyk,
+\emph{Catalytic quantum teleportation},
+Phys.\ Rev.\ Lett.\ \textbf{127}, 080502 (2021).
+
+\bibitem{Muller2018}
+M.~P.~M\"uller,
+\emph{Correlating thermal machines and the second law at the nanoscale},
+Phys.\ Rev.\ X \textbf{8}, 041051 (2018).
+
+\bibitem{Nielsen1999}
+M.~A.~Nielsen,
+\emph{Conditions for a class of entanglement transformations},
+Phys.\ Rev.\ Lett.\ \textbf{83}, 436--439 (1999).
+
+\bibitem{Rubboli2022}
+R.~Rubboli and M.~Tomamichel,
+\emph{Fundamental limits on correlated catalytic state conversions},
+Phys.\ Rev.\ Lett.\ \textbf{129}, 120506 (2022).
+
+\bibitem{SandersGour2009}
+Y.~R.~Sanders and G.~Gour,
+\emph{Necessary conditions for entanglement catalysts},
+Phys.\ Rev.\ A \textbf{79}, 054302 (2009).
+
+\bibitem{Sun2005}
+X.~Sun, R.~Duan, and M.~Ying,
+\emph{The existence of quantum entanglement catalysts},
+IEEE Trans.\ Inf.\ Theory \textbf{51}, 75--80 (2005).
+
+\bibitem{Turgut2007}
+S.~Turgut,
+\emph{Catalytic transformations for bipartite pure states},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{40}, 12185--12212 (2007).
+
+\bibitem{Vidal1999}
+G.~Vidal,
+\emph{Entanglement of pure states for a single copy},
+Phys.\ Rev.\ Lett.\ \textbf{83}, 1046--1049 (1999).
+
+\bibitem{Wilming2021}
+H.~Wilming,
+\emph{Entropy and reversible catalysis},
+Phys.\ Rev.\ Lett.\ \textbf{127}, 260402 (2021).
+
+\end{thebibliography}
+
+\end{document}
