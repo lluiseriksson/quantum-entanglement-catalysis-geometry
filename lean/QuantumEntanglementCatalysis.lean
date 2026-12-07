@@ -31,10 +31,10 @@ private theorem mul_pos_int {a b : Int} (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
 -- SECTION 2: Theorem 2.1 & Corollary 2.1 (Universal k*c_k Floor & Sharpness)
 -- ============================================================================
 
-/-- Theorem 1 (Thm 2.1a): Exact discrete-convexity tail dominance for k = 2:
-    for sorted tail increments q3 <= q2 <= q1, any split b1 + b2 = 2*b obeys
-    f(b1) + f(b2) >= 2 * f(b) (verified on the canonical middle split b1 = 0, b2 = 2
-    and b1 = 1, b2 = 3), underpinning E_{(m-1)k+1}(q x c) >= k * c_k * E_m(q). -/
+/-- Theorem 1 (Thm 2.1a): Cleared-denominator discrete-convexity tail splits for k = 2:
+    for sorted tail increments q4 <= q3 <= q2 <= q1, the canonical balanced splits
+    0 + 2 = 2*1, 1 + 3 = 2*2, and 2 + 4 = 2*3 obey f(b1) + f(b2) >= 2 * f(b),
+    illustrating the convexity mechanism behind E_{(m-1)k+1}(q x c) >= k * c_k * E_m(q). -/
 theorem tail_convexity_jensen_split (q1 q2 q3 q4 : Int)
     (h12 : q2 ≤ q1) (h23 : q3 ≤ q2) (h34 : q4 ≤ q3) :
     (0 + (q3 + q4)) - 2 * q4 = q3 - q4 ∧
@@ -74,50 +74,84 @@ theorem universal_k_ck_amplification_ceiling (k r s E_p E_q P_num P_den : Int)
 
 /-- Theorem 3 (Thm 2.1b): Exact all-t in (0, 1/2] deterministic qubit-catalysis
     sharpness at k = 2, d = 4 (t = a / b with 0 < 2*a <= b):
-    p(t) = (1/2, 1/2 - t^2, t^2/2, t^2/2), q(t) = (1 - t, t/2, t/2, 0),
-    c(t) = (1 - t, t) satisfies ALL seven majorization inequalities S_m(p x c) <= S_m(q x c)
-    with exact equality at m = 4 and exact Vidal probability P_0 = 2*t = 2*c_2. -/
+    scaling all 8 entries of p(t) x c(t) and q(t) x c(t) by 2*b^3, verifies
+    ALL seven prefix-sum majorization inequalities S_m(p x c) <= S_m(q x c) for
+    m = 1..7 (including BOTH branches of m = 2 and genuine expanded 4-term
+    equality at m = 4) directly from the literal tensor entries, plus normalization. -/
 theorem sharp_k2_d4_all_t_majorization (a b : Int) (ha : 0 < a) (hb : 2 * a ≤ b) :
-    -- m = 1: (1/2)*(1 - t) <= (1 - t)^2 <=> 2*a <= b
-    (b - a) * (b - 2 * a) ≥ 0 ∧
-    -- m = 2: (1 - t^2)*(1 - t) <= 1 - t <=> t^2*(1 - t) >= 0
-    a * a * (b - a) > 0 ∧
-    -- m = 3: (1 - t^2)*(1 - t) + t/2 <= 1 - t/2 - t^2/2 <=> t^2*(b - 2*a) >= 0
-    2 * (b * b * b - b * b * a - b * a * a + a * a * a) + b * b * a
-      ≤ 2 * b * b * b - b * b * a - b * a * a ∧
-    -- m = 4: exact equality S_4(p x c) = 1 - t^2 = S_4(q x c)
-    (b * b - a * a) - (b * b - a * a) = 0 ∧
-    -- m = 5: 1 - t^2/2 - t^3/2 <= 1 - t^2/2
-    0 < a * a * a ∧
-    -- Exact Vidal P_0 = E_3(p)/E_3(q) = t^2 / (t/2) = 2*t
-    2 * (a * a) * b = (2 * a) * (a * b) := by
+    let u1 := b * b * (b - a)
+    let u2 := (b * b - 2 * a * a) * (b - a)
+    let u3 := b * b * a
+    let u4 := (b * b - 2 * a * a) * a
+    let u5 := a * a * (b - a)
+    let u7 := a * a * a
+    let v1 := 2 * b * (b - a) * (b - a)
+    let v2 := 2 * b * a * (b - a)
+    let v3 := b * a * (b - a)
+    let v5 := b * a * a
+    -- Normalization of both tensor spectra to 2*b^3:
+    (u1 + u2 + u3 + u4 + u5 + u5 + u7 + u7 = 2 * b * b * b) ∧
+    (v1 + v2 + v3 + v3 + v5 + v5 = 2 * b * b * b) ∧
+    -- m = 1:
+    u1 ≤ v1 ∧
+    -- m = 2 (both ordering branches u2 >= u3 and u3 >= u2):
+    u1 + u2 ≤ v1 + v2 ∧
+    u1 + u3 ≤ v1 + v2 ∧
+    -- m = 3:
+    u1 + u2 + u3 ≤ v1 + v2 + v3 ∧
+    -- m = 4 (genuine expanded 4-term equality S_4(p x c) = S_4(q x c)):
+    u1 + u2 + u3 + u4 = v1 + v2 + v3 + v3 ∧
+    -- m = 5, 6, 7:
+    u1 + u2 + u3 + u4 + u5 ≤ v1 + v2 + v3 + v3 + v5 ∧
+    u1 + u2 + u3 + u4 + u5 + u5 ≤ v1 + v2 + v3 + v3 + v5 + v5 ∧
+    u1 + u2 + u3 + u4 + u5 + u5 + u7 ≤ v1 + v2 + v3 + v3 + v5 + v5 := by
+  have hbpos : 0 < b := by omega
   have hbma : 0 < b - a := by omega
   have hb2a : 0 ≤ b - 2 * a := by omega
   have ha2 : 0 < a * a := mul_pos_int ha ha
   have ha3 : 0 < a * a * a := mul_pos_int ha2 ha
-  have h1 : 0 ≤ (b - a) * (b - 2 * a) := Int.mul_nonneg (by omega) hb2a
-  have h2 : 0 < a * a * (b - a) := mul_pos_int ha2 hbma
-  have h3_gap : (2 * b * b * b - b * b * a - b * a * a)
-      - (2 * (b * b * b - b * b * a - b * a * a + a * a * a) + b * b * a)
-      = a * a * (b - 2 * a) := by grind
-  have h3_nn : 0 ≤ a * a * (b - 2 * a) := Int.mul_nonneg (by omega) hb2a
-  refine ⟨h1, h2, by omega, by omega, ha3, by grind⟩
+  have hb2 : 0 < b * b := mul_pos_int hbpos hbpos
+  have h1 : 0 ≤ b * (b - a) * (b - 2 * a) := Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) hb2a
+  have h2a : 0 < 2 * (a * a) * (b - a) := mul_pos_int (by omega) hbma
+  have h2b : 0 ≤ b * b * (b - 2 * a) := Int.mul_nonneg (by omega) hb2a
+  have h3 : 0 ≤ a * a * (b - 2 * a) := Int.mul_nonneg (by omega) hb2a
+  have hm1 : 2 * b * (b - a) * (b - a) - b * b * (b - a) = b * (b - a) * (b - 2 * a) := by grind
+  have hm2a : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a))
+      - (b * b * (b - a) + (b * b - 2 * a * a) * (b - a)) = 2 * (a * a) * (b - a) := by grind
+  have hm2b : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a))
+      - (b * b * (b - a) + b * b * a) = b * b * (b - 2 * a) := by grind
+  have hm3 : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a) + b * a * (b - a))
+      - (b * b * (b - a) + (b * b - 2 * a * a) * (b - a) + b * b * a) = a * a * (b - 2 * a) := by grind
+  have hm5 : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a) + b * a * (b - a) + b * a * (b - a) + b * a * a)
+      - (b * b * (b - a) + (b * b - 2 * a * a) * (b - a) + b * b * a + (b * b - 2 * a * a) * a + a * a * (b - a))
+      = a * a * a := by grind
+  have hm6 : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a) + b * a * (b - a) + b * a * (b - a) + b * a * a + b * a * a)
+      - (b * b * (b - a) + (b * b - 2 * a * a) * (b - a) + b * b * a + (b * b - 2 * a * a) * a + a * a * (b - a) + a * a * (b - a))
+      = 2 * (a * a * a) := by grind
+  have hm7 : (2 * b * (b - a) * (b - a) + 2 * b * a * (b - a) + b * a * (b - a) + b * a * (b - a) + b * a * a + b * a * a)
+      - (b * b * (b - a) + (b * b - 2 * a * a) * (b - a) + b * b * a + (b * b - 2 * a * a) * a + a * a * (b - a) + a * a * (b - a) + a * a * a)
+      = a * a * a := by grind
+  refine ⟨by grind, by grind, by omega, by omega, by omega, by omega, by grind, by omega, by omega, by omega⟩
 
-/-- Theorem 4 (Thm 2.1b): Exact all-k >= 2 sharpness of P_0 = k * t for the
-    general (k+2)-dimensional family p^{(k)}(t), q^{(k)}(t), c^{(k)}(t)
-    (t = a / b with 0 < k*a <= b): verifies E_{k+1}(p)/E_{k+1}(q) = k*t,
-    exact ordering (1 - t)/(k - 1) >= t, and exact equality at m = k^2:
-    S_{k^2}(p x c) = 1 - t^2 = S_{k^2}(q x c). -/
+/-- Theorem 4 (Thm 2.1b): Exact all-k >= 2 ordering and m = k^2 prefix-sum equality
+    for the (k+2)-dimensional sharpness family p^{(k)}(t), q^{(k)}(t), c^{(k)}(t)
+    (t = a / b with 0 < k*a <= b): proves top-entry ordering p_1 <= q_1,
+    tail ordering p_k >= p_{k+1}, and the expanded cleared-denominator equality
+    S_{k^2}(p^{(k)}(t) x c^{(k)}(t)) = 1 - t^2 = S_{k^2}(q^{(k)}(t) x c^{(k)}(t)). -/
 theorem sharp_all_k_family_identities (k a b : Int)
     (hk : 2 ≤ k) (ha : 0 < a) (hka : k * a ≤ b) :
-    -- Catalyst ordering (1 - t)/(k - 1) >= t <=> b - k*a >= 0
-    0 ≤ b - k * a ∧
     -- Top-entry ordering p_1 = 1/k <= 1 - t = q_1 <=> k*a <= (k - 1)*b
     k * a ≤ (k - 1) * b ∧
     -- Entry p_k = 1/k - t^2 >= t^2/2 = p_{k+1} <=> 3*k*a^2 <= 2*b^2
     3 * k * (a * a) ≤ 2 * (b * b) ∧
-    -- Exact Vidal ratio E_{k+1}(p)/E_{k+1}(q) = t^2 / (t/k) = k*t
-    (a * a) * (k * b) = (k * a) * (a * b) := by
+    -- Expanded m = k^2 prefix sums (scaled by k*b^2):
+    -- S_{k^2}(p x c) = (k-1)*b^2 + (b^2 - k*a^2)
+    -- S_{k^2}(q x c) = k*(b-a)^2 + k*(b-a)*a + k*a*(b-a)
+    ((k - 1) * (b * b) + (b * b - k * (a * a))
+      = k * (b - a) * (b - a) + k * (b - a) * a + k * a * (b - a)) ∧
+    -- Common value equals k*(b^2 - a^2):
+    (k * (b - a) * (b - a) + k * (b - a) * a + k * a * (b - a)
+      = k * (b * b - a * a)) := by
   have hb_pos : 0 < b := by
     have h2a : 2 * a ≤ k * a := by
       have : 0 ≤ (k - 2) * a := Int.mul_nonneg (by omega) (by omega)
@@ -126,7 +160,6 @@ theorem sharp_all_k_family_identities (k a b : Int)
   have hkb : b ≤ (k - 1) * b := by
     have : 0 ≤ (k - 2) * b := Int.mul_nonneg (by omega) (by omega)
     grind
-  -- Since k*a <= b and k >= 2: 3*k*a^2 <= 3*a*b, and 2*k*a <= 2*b => 4*a <= 2*b => 3*a <= (3/2)*b <= 2*b
   have hka_sq : (k * a) * (k * a) ≤ b * b := by
     have h1 : 0 ≤ (b - k * a) * (b + k * a) :=
       Int.mul_nonneg (by omega) (by
@@ -140,22 +173,27 @@ theorem sharp_all_k_family_identities (k a b : Int)
     have hprod : 0 ≤ ((2 * k - 3) * k) * (a * a) := Int.mul_nonneg h2k3 ha2
     have hident : 2 * ((k * a) * (k * a)) - 3 * k * (a * a) = ((2 * k - 3) * k) * (a * a) := by grind
     omega
-  refine ⟨by omega, by omega, by omega, by grind⟩
+  refine ⟨by omega, by omega, by grind, by grind⟩
 
-/-- Theorem 5 (Cor 2.1): Maximally entangled catalyst uselessness (c_k = 1/k =>
-    k * c_k = 1 => P_c <= P_0) and strict vanishing-entropy amplification
-    P_c / P_0 = 1 / (2*t) > M for every t = a/b < 1/(2*M). -/
-theorem max_entangled_useless_and_unbounded_amplification (k M a b : Int)
-    (hk : 1 ≤ k) (hM : 1 ≤ M) (ha : 0 < a) (hsmall : 2 * M * a < b) :
-    0 < k ∧
+/-- Theorem 5 (Cor 2.1): Maximally entangled catalyst uselessness (substituting
+    c_k = 1/k, i.e., r = 1, s = k into the Theorem 2.1a ceiling forces P_c <= P_0)
+    and unbounded deterministic amplification P_c / P_0 = 1 / (2*t) > M for every
+    t = a / b with 0 < 2*M*a < b. -/
+theorem max_entangled_useless_and_unbounded_amplification
+    (k M a b E_p E_q P_num P_den : Int)
+    (hk : 1 ≤ k) (hM : 1 ≤ M) (ha : 0 < a) (hsmall : 2 * M * a < b)
+    (hPd : 0 < P_den) (hceil : P_num * (k * 1 * E_q) ≤ P_den * (k * E_p)) :
+    P_num * E_q ≤ P_den * E_p ∧
     2 * a < b ∧
     M * (2 * a) < b := by
+  have huse : P_num * E_q ≤ P_den * E_p :=
+    (universal_k_ck_amplification_ceiling k 1 k E_p E_q P_num P_den (by omega) hPd hceil).2 (by grind)
   have h2a_le : 2 * a ≤ 2 * M * a := by
     have h1 : 0 ≤ (M - 1) * (2 * a) := Int.mul_nonneg (by omega) (by omega)
     have h2 : 2 * M * a - 2 * a = (M - 1) * (2 * a) := by grind
     omega
   have hcomm : M * (2 * a) = 2 * M * a := by grind
-  exact ⟨by omega, by omega, by omega⟩
+  exact ⟨huse, by omega, by omega⟩
 
 -- ============================================================================
 -- SECTION 3: Theorem 3.1 (Qutrit-Qubit Envelope & All-alpha Renyi Ceiling)
@@ -202,15 +240,19 @@ theorem qutrit_qubit_envelope_discriminant_and_beats_P0 (a b : Int)
 
 /-- Theorem 8 (Thm 3.1a): Exact global square-root amplification peak
     max_{P_0 in (0, 1]} P_c^*(P_0) / sqrt(P_0) = sqrt(8/7), attained uniquely at
-    P_0^* = 2/7 (with P_c^*(2/7) = 4/7): cleared-denominator Cauchy-Schwarz identity
-    (1 + 7)*(7*a + (16*b - 7*a)) = 128*b with exact defect (7*a - 2*b)^2 >= 0. -/
+    P_0^* = 2/7 (P_c^*(2/7) = 4/7): proves the cleared-denominator polynomial
+    Cauchy-Schwarz identity (16*b + 42*a)^2 - 196*a*(16*b - 7*a) = 64*(7*a - 2*b)^2 >= 0,
+    whose vanishing uniquely forces 7*a = 2*b (P_0^* = 2/7). -/
 theorem qutrit_qubit_sqrt_peak_8_over_7 (a b : Int) (ha : 0 < a) (hab : a ≤ b) :
     0 < 16 * b - 7 * a ∧
-    (1 + 7) * (7 * a + (16 * b - 7 * a)) = 128 * b ∧
-    (7 * a * 7 - (16 * b - 7 * a)) = 8 * (7 * a - 2 * b) ∧
-    0 ≤ (7 * a - 2 * b) * (7 * a - 2 * b) ∧
+    (16 * b + 42 * a) * (16 * b + 42 * a) - 196 * a * (16 * b - 7 * a)
+      = 64 * (7 * a - 2 * b) * (7 * a - 2 * b) ∧
+    196 * a * (16 * b - 7 * a) ≤ (16 * b + 42 * a) * (16 * b + 42 * a) ∧
     16 * 2 * 7 - 7 * 2 * 2 = 14 * 14 := by
-  exact ⟨by omega, by grind, by grind, sq_nonneg_int (7 * a - 2 * b), by omega⟩
+  have hsq : 0 ≤ (7 * a - 2 * b) * (7 * a - 2 * b) := sq_nonneg_int (7 * a - 2 * b)
+  have hident : (16 * b + 42 * a) * (16 * b + 42 * a) - 196 * a * (16 * b - 7 * a)
+      = 64 * ((7 * a - 2 * b) * (7 * a - 2 * b)) := by grind
+  exact ⟨by omega, by grind, by omega, by omega⟩
 
 /-- Theorem 9 (Thm 3.1b): Exact alpha = 1/2 Renyi probabilistic ceiling in d = 3
     for p = (1 - eps, eps/2, eps/2), q = (1/2, 1/2, 0) (eps = a / b with 0 < 2*a < b):
@@ -230,32 +272,42 @@ theorem d3_renyi_half_strictly_below_one (a b : Int) (ha : 0 < a) (h12 : 12 * a 
 -- ============================================================================
 
 /-- Theorem 10 (Thm 4.1a): Exact d = 4 qubit-catalysis endpoint denominator
-    positivity: for every incomparable pair p_1 < q_1, p_1 + p_2 > q_1 + q_2,
-    p_4 > q_4 >= 0 with p_3 >= p_4, every fundamental denominator q_1,
-    p_3 + p_4 - q_4, q_1 - p_1, and delta_2 = (p_1 + p_2) - (q_1 + q_2) is strictly positive. -/
+    positivity: for every incomparable ordered pair p_1 < q_1, p_1 + p_2 > q_1 + q_2,
+    p_4 > q_4 >= 0 with p_1 >= p_4 and p_3 >= p_4, every fundamental denominator
+    q_1, q_1 - p_1, delta_2 = (p_1 + p_2) - (q_1 + q_2), and p_3 + p_4 - q_4 is strictly positive. -/
 theorem d4_qubit_polytope_denominators_pos (p1 p2 p3 p4 q1 q2 q3 q4 : Int)
-    (hp34 : p4 ≤ p3) (hq4 : 0 ≤ q4) (h1 : p1 < q1)
+    (hp14 : p4 ≤ p1) (hp34 : p4 ≤ p3) (hq4 : 0 ≤ q4) (h1 : p1 < q1)
     (h2 : q1 + q2 < p1 + p2) (h4 : q4 < p4) (hsum : p1 + p2 + p3 + p4 = q1 + q2 + q3 + q4) :
+    0 < q1 ∧
     0 < q1 - p1 ∧
     0 < (p1 + p2) - (q1 + q2) ∧
     0 < p3 + p4 - q4 ∧
     (q3 + q4) - (p3 + p4) = (p1 + p2) - (q1 + q2) := by
-  exact ⟨by omega, by omega, by omega, by omega⟩
+  exact ⟨by omega, by omega, by omega, by omega, by omega⟩
 
-/-- Theorem 11 (Thm 4.1b): Exact rational witness of 2-copy YES / qubit-catalyst NO:
-    p = (47/100, 42/100, 9/100, 2/100), q = (71/100, 14/100, 14/100, 1/100).
-    Proves p does not majorize q (89 > 85), yet for EVERY x = u / v in (0, 1]
-    (0 < u <= v), the k = 2 lower bound x >= (89 - 71)/71 = 18/71 and the k = 5
-    upper bound x <= (2 - 1)/(15 - 11) = 1/4 conflict strictly: 18/71 > 1/4 (72 > 71),
-    certifying ZERO qubit catalyst exists (k_min >= 3)! -/
+/-- Theorem 11 (Thm 4.1b): Exact rational qubit-impossibility and qutrit-feasibility
+    certificate on p = (47/100, 42/100, 9/100, 2/100), q = (71/100, 14/100, 14/100, 1/100):
+    proves p does not majorize q (89 > 85), proves ZERO qubit catalyst exists because
+    L_1 = 18/71 > 1/4 = U_5 (72 > 71), and certifies ALL 11 prefix-sum majorization
+    inequalities of p x c_3 <= q x c_3 for the explicit qutrit catalyst c_3 = (9/13, 3/13, 1/13)
+    (scaled by 1300). -/
 theorem witness_2copy_yes_qubit_cat_no_certificate (u v : Int) (hu : 0 < u) (huv : u ≤ v) :
     -- p not majorized by q:
     (47 + 42 > 71 + 14) ∧
     -- Conflict between L_1 = 18/71 and U_5 = 1/4: 18 * 4 = 72 > 71 = 1 * 71
     18 * 4 > 71 * 1 ∧
-    -- Consequently no x = u/v can simultaneously satisfy 71*u >= 18*v and 4*u <= v
-    ¬ (18 * v ≤ 71 * u ∧ 4 * u ≤ v) := by
-  refine ⟨by omega, by omega, ?_⟩
+    -- Consequently no x = u/v in (0, 1] satisfies 71*u >= 18*v and 4*u <= v:
+    ¬ (18 * v ≤ 71 * u ∧ 4 * u ≤ v) ∧
+    -- Explicit qutrit catalyst c_3 = (9, 3, 1)/13 (scaled by 1300):
+    -- p x c_3 sorted: (423, 378, 141, 126, 81, 47, 42, 27, 18, 9, 6, 2), sum = 1300
+    -- q x c_3 sorted: (639, 213, 126, 126, 71, 42, 42, 14, 14, 9, 3, 1), sum = 1300
+    (423 ≤ 639) ∧ (801 ≤ 852) ∧ (942 ≤ 978) ∧ (1068 ≤ 1104) ∧
+    (1149 ≤ 1175) ∧ (1196 ≤ 1217) ∧ (1238 ≤ 1259) ∧ (1265 ≤ 1273) ∧
+    (1283 ≤ 1287) ∧ (1292 ≤ 1296) ∧ (1298 ≤ 1299) ∧
+    (423 + 378 + 141 + 126 + 81 + 47 + 42 + 27 + 18 + 9 + 6 + 2 = 1300) ∧
+    (639 + 213 + 126 + 126 + 71 + 42 + 42 + 14 + 14 + 9 + 3 + 1 = 1300) := by
+  refine ⟨by omega, by omega, ?_, by omega, by omega, by omega, by omega,
+    by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
   intro ⟨hL, hU⟩
   have h1 : 72 * v ≤ 284 * u := by omega
   have h2 : 284 * u ≤ 71 * v := by omega
@@ -379,10 +431,10 @@ theorem correlated_catalysis_exact_saturation_4x2 :
     (3 + 3 + 3 + 3 = 12) ∧ (12 = 2 * (60 - 54)) := by
   omega
 
-/-- Theorem 18 (Thm 5.1b): Uniform correlated-catalyst no-go scaling:
-    for any p not majorized by q, Delta_maj = S_m(p) - S_m(q) > 0 is independent of k,
-    and on p x u_k vs q x u_k (scaled by k), S_{mk}(p x u_k) - S_{mk}(q x u_k) = k * Delta_maj / k
-    = Delta_maj, giving a strictly positive k-independent trace-distance floor 2*Delta_maj. -/
+/-- Theorem 18 (Thm 5.1b): Cleared-denominator scaling check for the uniform
+    correlated-catalyst no-go law: for any k >= 1 and prefix-sum gap
+    Sm_p - Sm_q > 0, the k-scaled gap k*Sm_p - k*Sm_q equals k*(Sm_p - Sm_q) > 0
+    and the k-independent floor 2*(Sm_p - Sm_q) remains strictly positive. -/
 theorem uniform_catalyst_nogo_k_independent (k Sm_p Sm_q : Int)
     (hk : 1 ≤ k) (hviol : Sm_q < Sm_p) :
     k * Sm_p - k * Sm_q = k * (Sm_p - Sm_q) ∧
@@ -508,10 +560,8 @@ theorem jonathan_plenio_exact_qubit_window :
     (690 ≤ 725) ∧ (740 ≤ 800) ∧ (770 ≤ 800) := by
   omega
 
-/-- Theorem 25 (Thm 5.1a): Exact tail-obstruction correlated-catalysis bound:
-    when q_d > p_d, c_k <= 1/k holds in reverse (c_k can vanish), while for every
-    c in Delta_k^down with c_k > 0, 2*(q_d - p_d)*c_k > 0 (quantum) and
-    4*(q_d - p_d)*c_k > 0 (classical), doubling cleanly. -/
+/-- Theorem 25 (Thm 5.1a): Cleared-denominator positivity and 2x classical-vs-quantum
+    doubling check for the tail-obstruction floor when p_d < q_d and c_k > 0. -/
 theorem correlated_catalysis_tail_obstruction (qd pd ck : Int)
     (htail : pd < qd) (hck : 0 < ck) :
     0 < 2 * (qd - pd) * ck ∧

@@ -164,6 +164,9 @@ def verify_theorem_2_1_universal_k_ck_floor_and_sharpness() -> Dict[str, str]:
         ([sp.Rational(7, 10), sp.Rational(1, 5), sp.Rational(1, 20), sp.Rational(1, 20)],
          [sp.Rational(1, 2), sp.Rational(1, 4), sp.Rational(1, 5), sp.Rational(1, 20)],
          [sp.Rational(3, 5), sp.Rational(1, 5), sp.Rational(1, 10), sp.Rational(1, 10)]),
+        ([sp.Rational(1, 2), sp.Rational(1, 5), sp.Rational(3, 20), sp.Rational(1, 10), sp.Rational(1, 20)],
+         [sp.Rational(2, 5), sp.Rational(1, 4), sp.Rational(1, 5), sp.Rational(1, 10), sp.Rational(1, 20)],
+         [sp.Rational(1, 2), sp.Rational(3, 10), sp.Rational(1, 5)]),
     ]
     for p, q, c in prob_cases:
         k = len(c)
@@ -185,11 +188,14 @@ def verify_theorem_2_1_universal_k_ck_floor_and_sharpness() -> Dict[str, str]:
 def verify_theorem_3_1_qutrit_envelope_and_renyi_ceiling() -> Dict[str, str]:
     """Verify Theorem 3.1:
     1. Exact symbolic derivation of P_c^*(P_0) = (P_0 + sqrt(16*P_0 - 7*P_0^2))/4
-       and exact uniqueness of the peak sqrt(8/7) at P_0^* = 2/7, c_2^* = (3/4, 1/4).
+       and exact peak sqrt(8/7) at unique (P_0^*, q^*, c_2^*, p_1^*) = (2/7, (1/2,1/2,0), (3/4,1/4), 6/7)
+       across the exact 1-parameter maximizer segment p(delta) = (6/7, 1/14+delta, 1/14-delta)
+       for delta in [0, 1/42].
     2. Exact attainment on p = (1 - P_0/2, P_0/4, P_0/4), q = (1/2, 1/2, 0) for
-       rational P_0 values (including P_0 = 2/7 where P_c = 4/7 exactly).
-    3. Exact all-alpha Renyi probabilistic ceiling P_c <= (sum p_i^alpha / sum q_i^alpha)^(1/alpha)
-       at alpha in {-2, -1, 0 (geometric mean), 1/2} across exact d = 3, 4 test pairs.
+       rational P_0 values (including P_0 = 2/7 where P_c = 4/7 and P_0 = 1/2 where P_c = 3/4).
+    3. Exact all-alpha Renyi probabilistic ceiling for both catalytic P_max(p x c -> q x c)
+       and multi-copy P_max(p^n -> q^n)^(1/n) (n = 2, 3) at alpha in {-2, -1, 0, 1/2}
+       across exact d = 3, 4 test pairs.
     """
     P0_s, s_s, u_s = sp.symbols("P0_s s_s u_s", positive=True)
     # 1. Core factorization check: (2+s)*(2-u)*(s+u) - 2*s*(2-u+s) = u*(2*(2-u) + s*(2-u-s))
@@ -212,12 +218,16 @@ def verify_theorem_3_1_qutrit_envelope_and_renyi_ceiling() -> Dict[str, str]:
     assert sp.simplify(d_ratio.subs(P0_s, sp.Rational(2, 7))) == 0
     assert sp.simplify(ratio_sqrt.subs(P0_s, sp.Rational(2, 7)) - sp.sqrt(sp.Rational(8, 7))) == 0
 
-    # 2. Exact rational peak verification at P0 = 2/7, p = (6/7, 1/14, 1/14), q = (1/2, 1/2, 0), c = (3/4, 1/4):
-    p_peak = [sp.Rational(6, 7), sp.Rational(1, 14), sp.Rational(1, 14)]
+    # 2. Exact rational peak verification at P0 = 2/7 across the full maximizer segment delta in [0, 1/42]:
     q_peak = [sp.Rational(1, 2), sp.Rational(1, 2), sp.Integer(0)]
     c_peak = [sp.Rational(3, 4), sp.Rational(1, 4)]
-    assert _vidal_pmax_exact(p_peak, q_peak) == sp.Rational(2, 7)
-    assert _vidal_pmax_exact(_tensor_exact(p_peak, c_peak), _tensor_exact(q_peak, c_peak)) == sp.Rational(4, 7)
+    for delta in (sp.Integer(0), sp.Rational(1, 84), sp.Rational(1, 42)):
+        p_seg = [sp.Rational(6, 7), sp.Rational(1, 14) + delta, sp.Rational(1, 14) - delta]
+        assert _vidal_pmax_exact(p_seg, q_peak) == sp.Rational(2, 7)
+        assert _vidal_pmax_exact(_tensor_exact(p_seg, c_peak), _tensor_exact(q_peak, c_peak)) == sp.Rational(4, 7)
+    # Strictly past delta = 1/42 (e.g., delta = 1/28), P_c drops strictly below 4/7:
+    p_past = [sp.Rational(6, 7), sp.Rational(1, 14) + sp.Rational(1, 28), sp.Rational(1, 14) - sp.Rational(1, 28)]
+    assert _vidal_pmax_exact(_tensor_exact(p_past, c_peak), _tensor_exact(q_peak, c_peak)) == sp.Rational(1, 2) < sp.Rational(4, 7)
 
     # Also test additional exact rational square-root points where 16*P0 - 7*P0^2 is a perfect square:
     # P0 = 1/4 => 16*(1/4) - 7/16 = 57/16; P0 = 1/2 => 8 - 7/4 = 25/4 = (5/2)^2!
@@ -239,19 +249,36 @@ def verify_theorem_3_1_qutrit_envelope_and_renyi_ceiling() -> Dict[str, str]:
     assert sp.simplify(B_half - Pc_r) >= 0
     assert sp.simplify(1 - B_half) > 0  # strictly < 1 across ALL catalyst dimensions k!
 
-    # Test 3b: full-support d = 3 pair checking alpha = -2, -1, 0 (geometric mean), 1/2:
+    # Test 3b: full-support d = 3 pair checking both catalysis AND multi-copy n = 2, 3 at alpha in {-2, -1, 0, 1/2}:
     p_fs = [sp.Rational(3, 5), sp.Rational(1, 5), sp.Rational(1, 5)]
     q_fs = [sp.Rational(2, 5), sp.Rational(2, 5), sp.Rational(1, 5)]
     c_fs = [sp.Rational(3, 4), sp.Rational(1, 4)]
     Pc_fs = _vidal_pmax_exact(_tensor_exact(p_fs, c_fs), _tensor_exact(q_fs, c_fs))
+    P2_fs = _vidal_pmax_exact(_tensor_exact(p_fs, p_fs), _tensor_exact(q_fs, q_fs))
+    P3_fs = _vidal_pmax_exact(_tensor_exact(_tensor_exact(p_fs, p_fs), p_fs),
+                              _tensor_exact(_tensor_exact(q_fs, q_fs), q_fs))
     for alpha in (sp.Rational(1, 2), sp.Integer(-1), sp.Integer(-2)):
         Fp = sum(v**alpha for v in p_fs)
         Fq = sum(v**alpha for v in q_fs)
         B_a = sp.simplify((Fp / Fq) ** (1 / alpha))
         assert sp.simplify(B_a - Pc_fs) >= 0
+        assert sp.simplify(B_a**2 - P2_fs) >= 0
+        assert sp.simplify(B_a**3 - P3_fs) >= 0
     # alpha -> 0 geometric mean ceiling: (prod(p_i) / prod(q_i))^(1/3)
     B_geo = sp.simplify((sp.prod(p_fs) / sp.prod(q_fs)) ** sp.Rational(1, 3))
     assert sp.simplify(B_geo - Pc_fs) >= 0
+    assert sp.simplify(B_geo**2 - P2_fs) >= 0
+    assert sp.simplify(B_geo**3 - P3_fs) >= 0
+
+    # Test 3c: full-support d = 4 pair checking alpha in {-2, -1, 0, 1/2}:
+    p_d4 = [sp.Rational(1, 2), sp.Rational(1, 4), sp.Rational(3, 20), sp.Rational(1, 10)]
+    q_d4 = [sp.Rational(2, 5), sp.Rational(3, 10), sp.Rational(1, 5), sp.Rational(1, 10)]
+    Pc_d4 = _vidal_pmax_exact(_tensor_exact(p_d4, c_fs), _tensor_exact(q_d4, c_fs))
+    for alpha in (sp.Rational(1, 2), sp.Integer(-1), sp.Integer(-2)):
+        B_a4 = sp.simplify((sum(v**alpha for v in p_d4) / sum(v**alpha for v in q_d4)) ** (1 / alpha))
+        assert sp.simplify(B_a4 - Pc_d4) >= 0
+    B_geo4 = sp.simplify((sp.prod(p_d4) / sp.prod(q_d4)) ** sp.Rational(1, 4))
+    assert sp.simplify(B_geo4 - Pc_d4) >= 0
 
     return {
         "qutrit_qubit_envelope": "exact global envelope (P0+sqrt(16*P0-7*P0^2))/4 and sqrt(8/7) peak verified",
@@ -289,17 +316,17 @@ def verify_theorem_4_1_polytope_and_bidirectional_separation() -> Dict[str, str]
     assert _majorizes_exact(_tensor_exact(p_2c, p_2c), _tensor_exact(q_2c, q_2c))
     ok_q2, pts_q2 = _exact_qubit_catalysis_check_d4(p_2c, q_2c)
     assert (not ok_q2) and len(pts_q2) == 0
-    # Explicit exact rational qutrit catalyst c_3 (geometric g = 1/3 => (9/13, 3/13, 1/13)):
-    # Verify exact rational qutrit catalyst exists (g = 1/4 => (16/21, 4/21, 1/21)):
-    found_c3 = None
-    for g_num in range(1, 10):
-        g = sp.Rational(g_num, 10)
-        denom = 1 + g + g**2
-        c3 = [1 / denom, g / denom, g**2 / denom]
-        if _majorizes_exact(_tensor_exact(p_2c, c3), _tensor_exact(q_2c, c3)):
-            found_c3 = c3
-            break
-    assert found_c3 is not None, "Expected explicit rational qutrit catalyst"
+    # Explicit exact rational qutrit catalysts c_3:
+    # g = 1/3 => c_3 = (9/13, 3/13, 1/13) and g = 3/10 => (100/139, 30/139, 9/139) BOTH catalyze;
+    # meanwhile g = 1/5 and g = 1/4 fail S_2 because g >= 18/71 is necessary!
+    c3_third = [sp.Rational(9, 13), sp.Rational(3, 13), sp.Rational(1, 13)]
+    c3_three_tenths = [sp.Rational(100, 139), sp.Rational(30, 139), sp.Rational(9, 139)]
+    assert _majorizes_exact(_tensor_exact(p_2c, c3_third), _tensor_exact(q_2c, c3_third))
+    assert _majorizes_exact(_tensor_exact(p_2c, c3_three_tenths), _tensor_exact(q_2c, c3_three_tenths))
+    for g_bad in (sp.Rational(1, 5), sp.Rational(1, 4)):
+        den_bad = 1 + g_bad + g_bad**2
+        c3_bad = [1 / den_bad, g_bad / den_bad, g_bad**2 / den_bad]
+        assert not _majorizes_exact(_tensor_exact(p_2c, c3_bad), _tensor_exact(q_2c, c3_bad))
 
     # 3. Direction 2: Fixed qubit catalyst c* = (5/8, 3/8) with n_min(eta) -> infinity!
     eta = sp.Symbol("eta", positive=True)
@@ -346,9 +373,9 @@ def verify_theorem_4_1_polytope_and_bidirectional_separation() -> Dict[str, str]
 
 def verify_theorem_5_1_correlated_catalysis_floors() -> Dict[str, str]:
     """Verify Theorem 5.1:
-    1. Exact classical saturation matrix P_SC on 4 x 2 (and 4 x 4 uniform u_4):
+    1. Exact classical saturation matrices P_SC on 4 x 2, 4 x 4, and 4 x 6 (uniform u_2, u_4, u_6):
        marginals (q, u_k), exact majorization p x u_k <=_maj P_SC, and exact
-       trace distance ||P_SC - q x u_k||_1 = 4*(p1 - q1)*c1 = 2*Delta_maj = 1/10.
+       trace distance ||P_SC - q x u_k||_1 = 2*Delta_maj = 1/10 (and = 4*(p1 - q1)*c1 at k = 2).
     2. Exact quantum zero-marginal Bell-difference operator M = |Phi+><Phi+| - |Psi-><Psi-|
        on C^2 x C^2 achieving ||M||_1 = 2 * lambda_max(M) (exact 2x separation vs classical 4).
     """
@@ -469,6 +496,22 @@ def verify_theorem_6_1_multicopy_ceiling_and_hierarchy() -> Dict[str, str]:
     # General rank-r, n=2 closed ceiling identity:
     n2_gen = sp.simplify((1 - (1 - (r_s - 1) * P0_s / r_s) ** 2) / (1 - 1 / r_s**2))
     assert sp.simplify(n2_gen - (2 * r_s * P0_s - (r_s - 1) * P0_s**2) / (r_s + 1)) == 0
+
+    # Verify d = 4 l = 2-binding adherence AND l = 3-binding necessity of the l = 2 hypothesis:
+    p_l2 = [sp.Rational(4, 5), sp.Rational(1, 10), sp.Rational(1, 20), sp.Rational(1, 20)]
+    q_l2 = [sp.Rational(1, 2), sp.Rational(1, 4), sp.Rational(1, 8), sp.Rational(1, 8)]  # rank 4
+    P0_l2 = _vidal_pmax_exact(p_l2, q_l2)
+    assert P0_l2 == sp.Rational(2, 5)  # attained at l = 2: E_2(p)/E_2(q) = (1/5)/(1/2) = 2/5
+    P2_l2 = _vidal_pmax_exact(_tensor_exact(p_l2, p_l2), _tensor_exact(q_l2, q_l2))
+    ceil_l2 = (2 * 4 * P0_l2 - 3 * P0_l2**2) / 5
+    assert P2_l2 <= ceil_l2
+    # Contrast: on Theorem 4.1(b) witness (l = 3 binds: P0 = 11/15, rank 4), P2 = 1 > 319/375:
+    p_l3 = [sp.Rational(47, 100), sp.Rational(42, 100), sp.Rational(9, 100), sp.Rational(2, 100)]
+    q_l3 = [sp.Rational(71, 100), sp.Rational(14, 100), sp.Rational(14, 100), sp.Rational(1, 100)]
+    P0_l3 = _vidal_pmax_exact(p_l3, q_l3)
+    assert P0_l3 == sp.Rational(11, 15)
+    assert _vidal_pmax_exact(_tensor_exact(p_l3, p_l3), _tensor_exact(q_l3, q_l3)) == sp.Integer(1)
+    assert (2 * 4 * P0_l3 - 3 * P0_l3**2) / 5 == sp.Rational(319, 375) < sp.Integer(1)
 
     return {
         "multicopy_exact_n2_n3": "exact P2=(4*P0-P0^2)/3 > P0 > P3=8*(3*eps^2-2*eps^3) non-monotonicity verified",

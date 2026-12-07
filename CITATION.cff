@@ -7,6 +7,6 @@ authors:
     given-names: "Lluis"
     affiliation: "Independent Researcher, Östersund, Sweden"
 date-released: 2026-12-07
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/lluiseriksson/quantum-entanglement-catalysis-geometry"
 license: "MIT"
